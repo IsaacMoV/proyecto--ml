@@ -1,0 +1,635 @@
+{
+  "combinaciones_unicas_train_union_test": {
+    "exactas": 153684,
+    "hashes": 153684
+  },
+  "train": {
+    "filas": 175341,
+    "combinaciones_unicas": 101040,
+    "filas_repetidas": 74301
+  },
+  "test": {
+    "filas": 82332,
+    "combinaciones_unicas": 53946,
+    "filas_repetidas": 28386
+  },
+  "coincidencias_train_test": {
+    "como_se_calcula": "fila de test cuyos 42 predictores son idénticos (igualdad exacta de valores) a los de al menos una fila del CSV training completo (desarrollo + validación). No interviene label, attack_cat ni id.",
+    "filas_test": 8541,
+    "proporcion_test": 0.10373852208132925,
+    "combinaciones_distintas_implicadas": 1302,
+    "de_ellas_ataque_en_test": 7069,
+    "etiqueta_test_igual_a_la_unica_de_train": 8017,
+    "grupo_de_train_con_ambas_etiquetas": 228,
+    "etiqueta_test_opuesta_a_la_unica_de_train": 296,
+    "con_alguna_etiqueta_distinta_en_train (mixto + opuesta)": 524,
+    "familia_test_no_aparece_en_el_grupo_de_train": 4294,
+    "filas_test_identicas_en_predictores_label_y_familia": 4247,
+    "coincide_con_desarrollo": 6909,
+    "coincide_solo_con_validacion": 1632,
+    "nota_id": "`id` es el número de fila dentro de cada CSV (1..n en ambos); no identifica una observación entre archivos, así que la intersección por id no significa nada."
+  },
+  "dev_val": {
+    "dev": 140273,
+    "val": 35068,
+    "grupos_que_cruzan": 0,
+    "prevalencia_dev": 0.6806227855681422,
+    "prevalencia_val": 0.680620508725904,
+    "grupos_con_etiquetas_en_conflicto_en_train": 229,
+    "filas_en_grupos_con_conflicto": {
+      "dev": 748,
+      "val": 192
+    },
+    "familias_val_vs_dev_max_dif_proporcion": 2.7776662147677156e-05
+  },
+  "perfiles": {
+    "smoke_2f": {
+      "filas": 4000,
+      "tamaños_fold": [
+        2000,
+        2000
+      ],
+      "prevalencia_por_fold": [
+        0.6805,
+        0.681
+      ],
+      "todas_en_desarrollo": true,
+      "filas_de_validacion": 0,
+      "grupos_compartidos_con_validacion": 0,
+      "grupos_que_cruzan_folds": 0,
+      "muestra_regenerable_con_codigo_actual": true,
+      "folds_regenerables_con_codigo_actual": true,
+      "gemelos_de_la_muestra_fuera_de_ella_en_desarrollo": 26690
+    },
+    "pilot_3f": {
+      "filas": 30000,
+      "tamaños_fold": [
+        10000,
+        10000,
+        10000
+      ],
+      "prevalencia_por_fold": [
+        0.6806,
+        0.6807,
+        0.6806
+      ],
+      "todas_en_desarrollo": true,
+      "filas_de_validacion": 0,
+      "grupos_compartidos_con_validacion": 0,
+      "grupos_que_cruzan_folds": 0,
+      "muestra_regenerable_con_codigo_actual": true,
+      "folds_regenerables_con_codigo_actual": true,
+      "gemelos_de_la_muestra_fuera_de_ella_en_desarrollo": 45312
+    },
+    "benchmark_3f": {
+      "filas": 30000,
+      "tamaños_fold": [
+        10000,
+        10000,
+        10000
+      ],
+      "prevalencia_por_fold": [
+        0.6806,
+        0.6807,
+        0.6806
+      ],
+      "todas_en_desarrollo": true,
+      "filas_de_validacion": 0,
+      "grupos_compartidos_con_validacion": 0,
+      "grupos_que_cruzan_folds": 0,
+      "muestra_regenerable_con_codigo_actual": true,
+      "folds_regenerables_con_codigo_actual": true,
+      "gemelos_de_la_muestra_fuera_de_ella_en_desarrollo": 45312
+    },
+    "final_3f": {
+      "filas": 140273,
+      "tamaños_fold": [
+        46758,
+        46757,
+        46758
+      ],
+      "prevalencia_por_fold": [
+        0.6806321912827752,
+        0.6806253609085271,
+        0.6806108045682022
+      ],
+      "todas_en_desarrollo": true,
+      "filas_de_validacion": 0,
+      "grupos_compartidos_con_validacion": 0,
+      "grupos_que_cruzan_folds": 0,
+      "muestra_regenerable_con_codigo_actual": true,
+      "folds_regenerables_con_codigo_actual": true,
+      "gemelos_de_la_muestra_fuera_de_ella_en_desarrollo": 0
+    },
+    "final_5f": {
+      "filas": 140273,
+      "tamaños_fold": [
+        28055,
+        28054,
+        28055,
+        28055,
+        28054
+      ],
+      "prevalencia_por_fold": [
+        0.6806273391552308,
+        0.6806159549440365,
+        0.6806273391552308,
+        0.6806273391552308,
+        0.6806159549440365
+      ],
+      "todas_en_desarrollo": true,
+      "filas_de_validacion": 0,
+      "grupos_compartidos_con_validacion": 0,
+      "grupos_que_cruzan_folds": 0,
+      "muestra_regenerable_con_codigo_actual": true,
+      "folds_regenerables_con_codigo_actual": true,
+      "gemelos_de_la_muestra_fuera_de_ella_en_desarrollo": 0
+    },
+    "quick_2f": {
+      "filas": 5000,
+      "tamaños_fold": [
+        2500,
+        2500
+      ],
+      "prevalencia_por_fold": [
+        0.6808,
+        0.6804
+      ],
+      "todas_en_desarrollo": true,
+      "filas_de_validacion": 0,
+      "grupos_compartidos_con_validacion": 0,
+      "grupos_que_cruzan_folds": 0,
+      "muestra_regenerable_con_codigo_actual": true,
+      "folds_regenerables_con_codigo_actual": true,
+      "gemelos_de_la_muestra_fuera_de_ella_en_desarrollo": 29907
+    }
+  },
+  "orden_de_filas": {
+    "train": {
+      "id_es_1_a_n_en_orden": true,
+      "rachas_de_label": 8172,
+      "rachas_de_attack_cat": 75614,
+      "primeras_rachas_attack_cat": [
+        [
+          "Normal",
+          47911
+        ],
+        [
+          "Backdoor",
+          21
+        ],
+        [
+          "Analysis",
+          1
+        ],
+        [
+          "Backdoor",
+          3
+        ],
+        [
+          "Analysis",
+          1
+        ],
+        [
+          "Backdoor",
+          1
+        ],
+        [
+          "Analysis",
+          1
+        ],
+        [
+          "Backdoor",
+          1
+        ],
+        [
+          "Analysis",
+          3
+        ],
+        [
+          "Backdoor",
+          1
+        ],
+        [
+          "Analysis",
+          1
+        ],
+        [
+          "Backdoor",
+          1
+        ]
+      ]
+    },
+    "test": {
+      "id_es_1_a_n_en_orden": true,
+      "rachas_de_label": 5,
+      "rachas_de_attack_cat": 23556,
+      "primeras_rachas_attack_cat": [
+        [
+          "Normal",
+          243
+        ],
+        [
+          "Reconnaissance",
+          2
+        ],
+        [
+          "Backdoor",
+          1
+        ],
+        [
+          "DoS",
+          1
+        ],
+        [
+          "Exploits",
+          1
+        ],
+        [
+          "Analysis",
+          1
+        ],
+        [
+          "Exploits",
+          7
+        ],
+        [
+          "Reconnaissance",
+          1
+        ],
+        [
+          "Exploits",
+          2
+        ],
+        [
+          "Reconnaissance",
+          3
+        ],
+        [
+          "Exploits",
+          3
+        ],
+        [
+          "Reconnaissance",
+          1
+        ]
+      ]
+    }
+  },
+  "metadatos_ausentes": {
+    "columnas_presentes": [
+      "id",
+      "dur",
+      "proto",
+      "service",
+      "state",
+      "spkts",
+      "dpkts",
+      "sbytes",
+      "dbytes",
+      "rate",
+      "sttl",
+      "dttl",
+      "sload",
+      "dload",
+      "sloss",
+      "dloss",
+      "sinpkt",
+      "dinpkt",
+      "sjit",
+      "djit",
+      "swin",
+      "stcpb",
+      "dtcpb",
+      "dwin",
+      "tcprtt",
+      "synack",
+      "ackdat",
+      "smean",
+      "dmean",
+      "trans_depth",
+      "response_body_len",
+      "ct_srv_src",
+      "ct_state_ttl",
+      "ct_dst_ltm",
+      "ct_src_dport_ltm",
+      "ct_dst_sport_ltm",
+      "ct_dst_src_ltm",
+      "is_ftp_login",
+      "ct_ftp_cmd",
+      "ct_flw_http_mthd",
+      "ct_src_ltm",
+      "ct_srv_dst",
+      "is_sm_ips_ports",
+      "attack_cat",
+      "label"
+    ],
+    "ausentes_para_separar_sesiones_o_capturas": [
+      "srcip",
+      "sport",
+      "dstip",
+      "dsport",
+      "stime",
+      "ltime"
+    ],
+    "consecuencia": "No se puede agrupar por host, sesión, captura ni ventana temporal. La independencia entre particiones más allá de la igualdad exacta de predictores no es verificable con estos archivos."
+  },
+  "rate_empirico": {
+    "hipotesis": "rate ≈ (spkts + dpkts − 1) / dur cuando dur > 0 (inferencia empírica; la documentación no lo define)",
+    "filas_dur_positiva": 172684,
+    "proporcion_con_error_relativo_menor_1e-3": 1.0,
+    "rate_cuando_dur_es_0": {
+      "count": 2657.0,
+      "mean": 2.2190440346255174e-06,
+      "std": 5.7159219722074485e-05,
+      "min": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "max": 0.001474
+    }
+  },
+  "sttl": {
+    "valores_mas_frecuentes": {
+      "desarrollo": {
+        "254": {
+          "n": 91861,
+          "prop_ataque": 0.9018
+        },
+        "31": {
+          "n": 31503,
+          "prop_ataque": 0.0
+        },
+        "62": {
+          "n": 14152,
+          "prop_ataque": 0.876
+        },
+        "0": {
+          "n": 2514,
+          "prop_ataque": 0.0883
+        },
+        "64": {
+          "n": 143,
+          "prop_ataque": 0.0
+        },
+        "1": {
+          "n": 52,
+          "prop_ataque": 0.0
+        },
+        "63": {
+          "n": 27,
+          "prop_ataque": 0.0
+        },
+        "255": {
+          "n": 12,
+          "prop_ataque": 0.9167
+        }
+      },
+      "validacion": {
+        "254": {
+          "n": 22882,
+          "prop_ataque": 0.9033
+        },
+        "31": {
+          "n": 7952,
+          "prop_ataque": 0.0
+        },
+        "62": {
+          "n": 3529,
+          "prop_ataque": 0.8833
+        },
+        "0": {
+          "n": 648,
+          "prop_ataque": 0.125
+        },
+        "64": {
+          "n": 38,
+          "prop_ataque": 0.0
+        },
+        "1": {
+          "n": 12,
+          "prop_ataque": 0.0
+        },
+        "63": {
+          "n": 5,
+          "prop_ataque": 0.0
+        },
+        "29": {
+          "n": 1,
+          "prop_ataque": 0.0
+        }
+      },
+      "test (descriptivo, posterior)": {
+        "254": {
+          "n": 54049,
+          "prop_ataque": 0.7216
+        },
+        "31": {
+          "n": 16702,
+          "prop_ataque": 0.0
+        },
+        "62": {
+          "n": 10374,
+          "prop_ataque": 0.602
+        },
+        "0": {
+          "n": 1048,
+          "prop_ataque": 0.0582
+        },
+        "29": {
+          "n": 50,
+          "prop_ataque": 0.0
+        },
+        "1": {
+          "n": 38,
+          "prop_ataque": 0.0
+        },
+        "255": {
+          "n": 25,
+          "prop_ataque": 1.0
+        },
+        "60": {
+          "n": 24,
+          "prop_ataque": 0.0
+        }
+      }
+    },
+    "regla_de_una_variable": {
+      "definicion": "clase mayoritaria de cada valor de sttl, aprendida SOLO en desarrollo. Diagnóstico, no un modelo candidato.",
+      "validacion": {
+        "accuracy": 0.9228356336260979,
+        "recall_ataque": 0.996606334841629,
+        "fpr": 0.234375
+      },
+      "test (descriptivo, posterior; no se usa para decidir nada)": {
+        "accuracy": 0.7660569401933635,
+        "recall_ataque": 0.9986323127150799,
+        "fpr": 0.5188918918918919
+      }
+    }
+  },
+  "mlp_early_stopping_simulado": {
+    "que_es": "train_test_split(test_size=0.1, stratify=y) sobre las 140,273 filas de desarrollo; proporción de filas de la validación interna con un duplicado exacto de predictores en el entrenamiento interno",
+    "simulaciones": [
+      {
+        "semilla": 0,
+        "filas_validacion_interna": 14028,
+        "con_gemelo_exacto_en_entrenamiento_interno": 6703,
+        "proporcion": 0.4778300541773596
+      },
+      {
+        "semilla": 1,
+        "filas_validacion_interna": 14028,
+        "con_gemelo_exacto_en_entrenamiento_interno": 6542,
+        "proporcion": 0.4663530082691759
+      },
+      {
+        "semilla": 2,
+        "filas_validacion_interna": 14028,
+        "con_gemelo_exacto_en_entrenamiento_interno": 6604,
+        "proporcion": 0.4707727402338181
+      },
+      {
+        "semilla": 3,
+        "filas_validacion_interna": 14028,
+        "con_gemelo_exacto_en_entrenamiento_interno": 6726,
+        "proporcion": 0.47946963216424293
+      },
+      {
+        "semilla": 4,
+        "filas_validacion_interna": 14028,
+        "con_gemelo_exacto_en_entrenamiento_interno": 6663,
+        "proporcion": 0.47497861420017107
+      }
+    ],
+    "proporcion_media": 0.47388080980895353,
+    "referencia_folds_externos": "0 grupos cruzan (sección 4)"
+  },
+  "comprobaciones": [
+    {
+      "control": "Hash de predictores sin colisiones (train ∪ test)",
+      "pasa": true,
+      "detalle": "153,684 combinaciones exactas distintas y 153,684 hashes distintos"
+    },
+    {
+      "control": "Coincidencias train-test: igualdad exacta == hash",
+      "pasa": true,
+      "detalle": "8,541 filas de test por igualdad exacta; 8,541 por hash"
+    },
+    {
+      "control": "Son las 8,541 reportadas",
+      "pasa": true,
+      "detalle": "8541"
+    },
+    {
+      "control": "Coincidencias con etiqueta distinta en train == 524 (audit.json)",
+      "pasa": true,
+      "detalle": "524"
+    },
+    {
+      "control": "dev y val disjuntos y cubren el CSV training",
+      "pasa": true,
+      "detalle": "dev 140,273, val 35,068"
+    },
+    {
+      "control": "Ningún grupo de predictores idénticos cruza dev/val",
+      "pasa": true,
+      "detalle": "0 grupos cruzan"
+    },
+    {
+      "control": "[smoke_2f] filas ⊂ desarrollo, 0 de validación, 0 grupos compartidos con validación",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[smoke_2f] ningún grupo cruza folds",
+      "pasa": true,
+      "detalle": "0 grupos cruzan"
+    },
+    {
+      "control": "[smoke_2f] muestra y folds regenerables con el código y la semilla actuales",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[pilot_3f] filas ⊂ desarrollo, 0 de validación, 0 grupos compartidos con validación",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[pilot_3f] ningún grupo cruza folds",
+      "pasa": true,
+      "detalle": "0 grupos cruzan"
+    },
+    {
+      "control": "[pilot_3f] muestra y folds regenerables con el código y la semilla actuales",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[benchmark_3f] filas ⊂ desarrollo, 0 de validación, 0 grupos compartidos con validación",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[benchmark_3f] ningún grupo cruza folds",
+      "pasa": true,
+      "detalle": "0 grupos cruzan"
+    },
+    {
+      "control": "[benchmark_3f] muestra y folds regenerables con el código y la semilla actuales",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[final_3f] filas ⊂ desarrollo, 0 de validación, 0 grupos compartidos con validación",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[final_3f] ningún grupo cruza folds",
+      "pasa": true,
+      "detalle": "0 grupos cruzan"
+    },
+    {
+      "control": "[final_3f] muestra y folds regenerables con el código y la semilla actuales",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[final_5f] filas ⊂ desarrollo, 0 de validación, 0 grupos compartidos con validación",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[final_5f] ningún grupo cruza folds",
+      "pasa": true,
+      "detalle": "0 grupos cruzan"
+    },
+    {
+      "control": "[final_5f] muestra y folds regenerables con el código y la semilla actuales",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[quick_2f] filas ⊂ desarrollo, 0 de validación, 0 grupos compartidos con validación",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[quick_2f] ningún grupo cruza folds",
+      "pasa": true,
+      "detalle": "0 grupos cruzan"
+    },
+    {
+      "control": "[quick_2f] muestra y folds regenerables con el código y la semilla actuales",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "MLP: la partición interna de early stopping NO respeta grupos (hallazgo esperado)",
+      "pasa": true,
+      "detalle": "47.4% de la validación interna tiene gemelo en el entrenamiento interno"
+    }
+  ]
+}

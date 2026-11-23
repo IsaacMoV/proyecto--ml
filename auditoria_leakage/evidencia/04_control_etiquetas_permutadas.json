@@ -1,0 +1,106 @@
+{
+  "filas": 20000,
+  "folds": 3,
+  "prevalencia": 0.6806,
+  "filas_con_gemelo_en_la_muestra": 7623,
+  "resultados": [
+    {
+      "condicion": "A. etiquetas reales, folds agrupados",
+      "modelo": "logreg",
+      "roc_auc": 0.9872792503854125,
+      "ap": 0.9933278626840948,
+      "prevalencia_objetivo": 0.6806
+    },
+    {
+      "condicion": "B. etiquetas barajadas, folds agrupados",
+      "modelo": "logreg",
+      "roc_auc": 0.5019709466804311,
+      "ap": 0.6825719584839581,
+      "prevalencia_objetivo": 0.6806
+    },
+    {
+      "condicion": "A. etiquetas reales, folds agrupados",
+      "modelo": "tree",
+      "roc_auc": 0.9834581273911239,
+      "ap": 0.9897264617811835,
+      "prevalencia_objetivo": 0.6806
+    },
+    {
+      "condicion": "B. etiquetas barajadas, folds agrupados",
+      "modelo": "tree",
+      "roc_auc": 0.4998008280832218,
+      "ap": 0.6781373682945531,
+      "prevalencia_objetivo": 0.6806
+    },
+    {
+      "condicion": "A. etiquetas reales, folds agrupados",
+      "modelo": "hgb",
+      "roc_auc": 0.9904042846390385,
+      "ap": 0.9952535265089,
+      "prevalencia_objetivo": 0.6806
+    },
+    {
+      "condicion": "B. etiquetas barajadas, folds agrupados",
+      "modelo": "hgb",
+      "roc_auc": 0.5088328751530008,
+      "ap": 0.6867770524066655,
+      "prevalencia_objetivo": 0.6806
+    },
+    {
+      "condicion": "A. etiquetas reales, folds agrupados",
+      "modelo": "gb",
+      "roc_auc": 0.9904698986044974,
+      "ap": 0.9954397621530329,
+      "prevalencia_objetivo": 0.6806
+    },
+    {
+      "condicion": "B. etiquetas barajadas, folds agrupados",
+      "modelo": "gb",
+      "roc_auc": 0.5055565416611206,
+      "ap": 0.6846115876154445,
+      "prevalencia_objetivo": 0.6806
+    },
+    {
+      "condicion": "C1. etiqueta aleatoria por grupo, folds agrupados",
+      "modelo": "tree",
+      "roc_auc": 0.4944487293748195,
+      "ap": 0.6773763688370682,
+      "prevalencia_objetivo": 0.6803
+    },
+    {
+      "condicion": "C2. etiqueta aleatoria por grupo, folds NO agrupados",
+      "modelo": "tree",
+      "roc_auc": 0.6553013392065563,
+      "ap": 0.7586220749658139,
+      "prevalencia_objetivo": 0.6803
+    }
+  ],
+  "segundos": 24.5,
+  "comprobaciones": [
+    {
+      "control": "[logreg] con etiquetas barajadas la CV queda en el azar",
+      "pasa": true,
+      "detalle": "ROC-AUC 0.502, AP 0.683; con etiquetas reales ROC-AUC 0.987"
+    },
+    {
+      "control": "[tree] con etiquetas barajadas la CV queda en el azar",
+      "pasa": true,
+      "detalle": "ROC-AUC 0.500, AP 0.678; con etiquetas reales ROC-AUC 0.983"
+    },
+    {
+      "control": "[hgb] con etiquetas barajadas la CV queda en el azar",
+      "pasa": true,
+      "detalle": "ROC-AUC 0.509, AP 0.687; con etiquetas reales ROC-AUC 0.990"
+    },
+    {
+      "control": "[gb] con etiquetas barajadas la CV queda en el azar",
+      "pasa": true,
+      "detalle": "ROC-AUC 0.506, AP 0.685; con etiquetas reales ROC-AUC 0.990"
+    },
+    {
+      "control": "Control positivo: sin agrupar, los duplicados inflan la CV; agrupando, no",
+      "pasa": true,
+      "detalle": "ROC-AUC sin agrupar 0.655; agrupando 0.494"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+# Configuración de Sentinel. Los presupuestos son límites orientativos, no promesas de tiempo.
+seed: 42
+n_jobs: 4                      # paralelismo en UN solo nivel (folds); los estimadores usan n_jobs=1
+validation_fraction: 0.2       # validación de decisión dentro del CSV training
+
+data:
+  raw_dir: data/raw
+  train_file: UNSW_NB15_training-set.csv
+  test_file: UNSW_NB15_testing-set.csv
+  dictionary_file: NUSW-NB15_features.csv   # nombre tal como se descargó (sic)
+  expected_rows: {train: 175341, test: 82332}   # descritos en la página oficial; solo para avisar
+
+onehot_min_frequency: 20       # categorías con menos apariciones en el fold se agrupan como infrecuentes
+tie_tolerance_ap: 0.001        # empate práctico en AP de validación
+
+profiles:
+  smoke:                       # verifica funcionamiento; no produce resultados finales ni toca test
+    sample_rows: 4000
+    folds: 2
+    n_configs: 2
+    budget_min_per_model: 2
+    models: [dummy, logreg, tree]
+    multiclass_models: [tree]
+  quick:                       # revisión rápida (--stage quick): escribe en revision/quick; no toca test
+    sample_rows: 5000
+    folds: 2
+    n_configs: 2
+    budget_min_per_model: 3
+    models: [dummy, logreg, tree, hgb]   # sin k-NN ni modelos costosos
+    multiclass_models: []
+  pilot:                       # una configuración por modelo para estimar coste antes del benchmark
+    sample_rows: 30000
+    folds: 3
+    n_configs: 1
+    budget_min_per_model: 5
+    models: [dummy, logreg, sgd, linsvc, knn, tree, rf, et, gnb, ada, gb, hgb, mlp, svc_rbf, xgb, lgbm]
+    multiclass_models: []
+  benchmark:                   # tabla exploratoria sobre muestra común
+    sample_rows: 30000
+    folds: 3
+    n_configs: 8
+    budget_min_per_model: 10
+    models: [dummy, logreg, sgd, linsvc, knn, tree, rf, et, gnb, ada, gb, hgb, mlp, svc_rbf, xgb, lgbm]
+    multiclass_models: []
+  final:                       # desarrollo completo (~140k filas). Dimensionado con el piloto: ver docs/STATUS.md
+    sample_rows: null
+    folds: 5
+    n_configs: 12
+    budget_min_per_model: 20   # límite blando, comprobado entre configuraciones
+    models: [dummy, logreg, sgd, linsvc, knn, tree, rf, et, gnb, ada, gb, hgb, mlp, xgb, lgbm]
+    overrides:                 # modelos caros: menos configuraciones (coste medido en el benchmark)
+      rf: {n_configs: 8}
+      et: {n_configs: 8}
+      ada: {n_configs: 8}
+      gb: {n_configs: 8}
+      hgb: {n_configs: 8}
+      knn: {n_configs: 4, budget_min: 30}
+    multiclass_models: [logreg, rf, hgb]
+    multiclass_folds: 3
+    multiclass_n_configs: 4
+
+bootstrap_resamples: 300
+permutation_repeats: 5
+
+demo:
+  representative_rows: 1500
+  scenario_rows: 600
+
+app:
+  max_upload_mb: 20
+  max_rows: 50000
+
+portada:                       # datos de portada; tras cambiarlos: python proyecto_final.py --stage report
+  integrantes: Cruz Mendoza Valentina Ayelen; Monroy Villegas Isaac   # máximo cuatro, separados por ";"
+  curso_y_grupo: Aprendizaje de Máquina
+  profesora: Dr. Grissel Rodríguez Roldán
+  fecha_de_entrega: null       # opcional: si queda en null, la portada no muestra la fila de fecha

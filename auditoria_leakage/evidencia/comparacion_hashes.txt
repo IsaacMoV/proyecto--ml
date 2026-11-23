@@ -1,0 +1,5 @@
+Archivos antes: 132; después: 132
+Modificados: 0 []
+Eliminados: 0 []
+Nuevos: 0 []
+RESULTADO: sin cambios en el proyecto

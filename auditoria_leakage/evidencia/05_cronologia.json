@@ -1,0 +1,168 @@
+{
+  "congelado_utc": "2026-11-16 05:16:10+00:00",
+  "evaluaciones_en_test": [
+    {
+      "fecha": "2026-11-16T05:34:41+00:00",
+      "frozen_sha256": "d9b06c761e32f514606ebd59f23bff212632e4862247fc4d538f1df9108cf7dc",
+      "evaluaciones_previas": 0,
+      "recongelado_tras_evaluar_test": false
+    }
+  ],
+  "busquedas": {
+    "search_binary_pilot": {
+      "filas": 16,
+      "primera_utc": "2026-11-16 02:51:14+00:00",
+      "ultima_utc": "2026-11-16 02:52:05+00:00",
+      "posteriores_a_congelar": 0,
+      "posteriores_a_evaluar": 0
+    },
+    "search_binary_benchmark": {
+      "filas": 122,
+      "primera_utc": "2026-11-16 02:52:50+00:00",
+      "ultima_utc": "2026-11-16 03:00:01+00:00",
+      "posteriores_a_congelar": 0,
+      "posteriores_a_evaluar": 0
+    },
+    "search_binary_final": {
+      "filas": 130,
+      "primera_utc": "2026-11-16 03:00:53+00:00",
+      "ultima_utc": "2026-11-17 02:43:59+00:00",
+      "posteriores_a_congelar": 1,
+      "posteriores_a_evaluar": 1
+    },
+    "search_multiclass_final": {
+      "filas": 12,
+      "primera_utc": "2026-11-16 04:59:19+00:00",
+      "ultima_utc": "2026-11-16 05:06:21+00:00",
+      "posteriores_a_congelar": 0,
+      "posteriores_a_evaluar": 0
+    }
+  },
+  "fechas_de_modificacion_hora_local": {
+    "artifacts/splits.npz": "2026-11-15T20:50:42",
+    "artifacts/folds_final_5f.npz": "2026-11-16T20:46:32",
+    "artifacts/folds_final_3f.npz": "2026-11-15T22:57:06",
+    "results/audit.json": "2026-11-15T20:50:21",
+    "results/eda_notes.json": "2026-11-15T20:52:39",
+    "results/selection_final.csv": "2026-11-15T22:57:02",
+    "results/imbalance_final.csv": "2026-11-15T23:36:22",
+    "results/predictions_val_final.csv.gz": "2026-11-15T23:15:55",
+    "results/permutation_importance_final.csv": "2026-11-15T23:16:10",
+    "artifacts/final/champion.joblib": "2026-11-15T23:15:55",
+    "artifacts/final/frozen.json": "2026-11-15T23:19:25",
+    "results/metrics_final.csv": "2026-11-15T23:34:23",
+    "results/predictions_test.csv.gz": "2026-11-15T23:34:25",
+    "results/evaluation_log.json": "2026-11-15T23:34:41",
+    "data/demo/demo_records.csv": "2026-11-15T23:34:41",
+    "results/search_binary_final.csv": "2026-11-16T20:43:59",
+    "results/search_binary_final_status.json": "2026-11-16T20:42:57",
+    "results/curves_test.csv": "2026-11-16T21:37:24",
+    "src/preprocessing.py": "2026-11-15T20:54:47",
+    "src/evaluation.py": "2026-11-15T20:48:28",
+    "src/validation.py": "2026-11-15T20:47:37",
+    "src/models.py": "2026-11-15T23:35:59",
+    "src/data.py": "2026-11-16T20:57:44",
+    "src/experiments.py": "2026-11-16T20:58:22",
+    "src/inference.py": "2026-11-16T20:59:04",
+    "src/reporting.py": "2026-11-16T21:17:04",
+    "configs/default.yaml": "2026-11-16T21:33:03"
+  },
+  "evaluacion_hora_local_supuesta_UTC-6": "2026-11-15 23:34:41",
+  "modificados_despues_de_evaluar_test": [
+    "artifacts/folds_final_5f.npz",
+    "configs/default.yaml",
+    "results/curves_test.csv",
+    "results/imbalance_final.csv",
+    "results/search_binary_final.csv",
+    "results/search_binary_final_status.json",
+    "src/data.py",
+    "src/experiments.py",
+    "src/inference.py",
+    "src/models.py",
+    "src/reporting.py"
+  ],
+  "codigo_sin_cambios_desde_antes_de_la_busqueda_final": [
+    "src/preprocessing.py",
+    "src/evaluation.py",
+    "src/validation.py"
+  ],
+  "run_log_eventos": [
+    "20:50:21 INFO Auditoría escrita en results/audit.json y results/audit.md",
+    "20:50:42 INFO Búsqueda binary/smoke: 4000 filas, 2 folds, modelos=['dummy', 'logreg', 'tree']",
+    "20:50:53 INFO Protocolo congelado en <proyecto>/artifacts/smoke/frozen.json. Campeón: logreg (empatados: ['logreg'])",
+    "20:51:12 INFO Búsqueda binary/pilot: 30000 filas, 3 folds, modelos=['dummy', 'logreg', 'sgd', 'linsvc', 'knn', 'tree', 'rf', 'et', 'gnb', 'ada', 'gb', 'hgb', 'mlp', 'svc_rbf', 'xgb', 'lgbm']",
+    "20:52:39 INFO EDA: 6 figuras en reports/figures y resumen en results/eda_summary.csv",
+    "20:52:49 INFO Búsqueda binary/benchmark: 30000 filas, 3 folds, modelos=['dummy', 'logreg', 'sgd', 'linsvc', 'knn', 'tree', 'rf', 'et', 'gnb', 'ada', 'gb', 'hgb', 'mlp', 'svc_rbf', 'xgb', 'lgbm']",
+    "21:00:19 INFO Búsqueda binary/smoke: 4000 filas, 2 folds, modelos=['dummy', 'logreg', 'tree']",
+    "21:00:21 INFO desbalance logreg/sin_correccion -> AP=0.9933",
+    "21:00:22 INFO desbalance logreg/pesos_de_clase -> AP=0.9931",
+    "21:00:23 INFO desbalance logreg/random_oversampler -> AP=0.9926",
+    "21:00:23 INFO desbalance tree/sin_correccion -> AP=0.9857",
+    "21:00:23 INFO desbalance tree/pesos_de_clase -> AP=0.9864",
+    "21:00:23 INFO desbalance tree/random_oversampler -> AP=0.9851",
+    "21:00:23 INFO selección logreg/completo_42 -> AP=0.9933",
+    "21:00:23 INFO selección logreg/reducido_top20 -> AP=0.9890",
+    "21:00:24 INFO Búsqueda multiclass/smoke: 4000 filas, 2 folds, modelos=['tree']",
+    "21:00:32 INFO Protocolo congelado en <proyecto>/artifacts/smoke/frozen.json. Campeón: logreg (empatados: ['logreg'])",
+    "21:00:34 ERROR No hay protocolo congelado: ejecuta antes `--stage freeze`.",
+    "21:00:49 INFO Búsqueda binary/final: 140273 filas, 5 folds, modelos=['dummy', 'logreg', 'sgd', 'linsvc', 'knn', 'tree', 'rf', 'et', 'gnb', 'ada', 'gb', 'hgb', 'mlp', 'xgb', 'lgbm']",
+    "21:38:26 WARNING knn: presupuesto agotado; quedan configuraciones sin evaluar",
+    "22:42:23 WARNING gb: presupuesto agotado; quedan configuraciones sin evaluar",
+    "22:54:35 INFO desbalance lgbm/sin_correccion -> AP=0.9969",
+    "22:54:53 INFO desbalance lgbm/random_oversampler -> AP=0.9969",
+    "22:55:25 INFO desbalance xgb/sin_correccion -> AP=0.9969",
+    "22:56:09 INFO desbalance xgb/random_oversampler -> AP=0.9968",
+    "22:56:31 INFO selección lgbm/completo_42 -> AP=0.9969",
+    "22:57:02 INFO selección lgbm/reducido_top20 -> AP=0.9966",
+    "22:57:06 INFO Búsqueda multiclass/final: 140273 filas, 3 folds, modelos=['logreg', 'rf', 'hgb']",
+    "23:19:25 INFO Protocolo congelado en <proyecto>/artifacts/final/frozen.json. Campeón: gb (empatados: ['hgb', 'rf', 'et', 'gb'])",
+    "23:19:54 INFO evaluado lgbm",
+    "23:19:56 INFO evaluado xgb",
+    "23:19:58 INFO evaluado hgb",
+    "23:20:01 INFO evaluado rf",
+    "23:20:06 INFO evaluado et",
+    "23:20:07 INFO evaluado gb",
+    "23:20:08 INFO evaluado mlp",
+    "23:34:10 INFO evaluado knn",
+    "23:34:19 INFO evaluado ada",
+    "23:34:19 INFO evaluado tree",
+    "23:34:20 INFO evaluado logreg",
+    "23:34:21 INFO evaluado linsvc",
+    "23:34:21 INFO evaluado sgd",
+    "23:34:22 INFO evaluado gnb",
+    "23:34:23 INFO evaluado dummy",
+    "23:34:41 INFO Datos de demo: 3300 filas en data/demo/demo_records.csv",
+    "23:34:41 INFO Evaluación final escrita en results/metrics_final.csv",
+    "20:42:57 INFO Búsqueda binary/final: 140273 filas, 5 folds, modelos=['dummy', 'logreg', 'sgd', 'linsvc', 'knn', 'tree', 'rf', 'et', 'gnb', 'ada', 'gb', 'hgb', 'mlp', 'xgb', 'lgbm']",
+    "20:46:16 WARNING Interrumpido. Las configuraciones ya evaluadas quedaron guardadas; repite el mismo comando para reanudar.",
+    "20:46:18 WARNING Ya existe una evaluación en test: volver a congelar invalida el holdout independiente. Se deja traza en frozen.json.",
+    "20:46:20 WARNING Interrumpido. Las configuraciones ya evaluadas quedaron guardadas; repite el mismo comando para reanudar.",
+    "20:46:21 WARNING Ya hay 1 evaluación(es) previa(s) en test. Repetir es válido solo para reproducir, no para seleccionar.",
+    "20:59:25 ERROR Ya existe una ejecución congelada en artifacts/final/frozen.json; no se sobrescribe ni se le añaden resultados. Para una ejecución nueva usa otro identificador, por ejemplo `--run-id re",
+    "20:59:26 ERROR Ya existe una ejecución congelada en artifacts/final/frozen.json; no se sobrescribe ni se le añaden resultados. Para una ejecución nueva usa otro identificador, por ejemplo `--run-id re"
+  ],
+  "congelaciones_de_final_en_run_log": 1,
+  "evaluaciones_completadas_en_run_log": 1,
+  "comprobaciones": [
+    {
+      "control": "Toda la búsqueda multiclase es anterior a la congelación",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "La búsqueda binaria final tiene exactamente 1 fila posterior a la congelación (k-NN, declarada)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "La congelación es anterior a la única evaluación en test",
+      "pasa": true,
+      "detalle": "congelado 2026-11-16 05:16:10+00:00; evaluado 2026-11-16 05:34:41+00:00"
+    },
+    {
+      "control": "run.log: una sola congelación de «final» y una sola evaluación completada",
+      "pasa": true,
+      "detalle": ""
+    }
+  ]
+}

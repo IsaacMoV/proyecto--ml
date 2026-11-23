@@ -1,0 +1,9 @@
+# Reproducción completa: todas las etapas de proyecto_final.py y todos los modelos comparados.
+# XGBoost y LightGBM son las dos extensiones fuera de scikit-learn; si alguno no se puede instalar en tu
+# plataforma, quita su línea: el núcleo funciona y ese modelo se marca como omitido.
+-r requirements.txt
+imbalanced-learn==0.14.2
+matplotlib==3.11.2
+fpdf2==2.9.0
+xgboost==3.4.1
+lightgbm==4.7.0

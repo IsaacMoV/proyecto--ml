@@ -1,0 +1,37 @@
+# Entornos, cachés y sistema
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.claude/
+
+# Secretos
+.env
+.streamlit/secrets.toml
+
+# Datos crudos: no se suben al repositorio (van en el ZIP de la entrega académica)
+data/raw/*.csv
+
+# Artefactos: solo se sube lo que la app necesita
+artifacts/smoke/
+artifacts/pilot/
+artifacts/benchmark/
+artifacts/final/models/
+artifacts/folds_*.npz
+
+# Resultados pesados o de pruebas
+results/predictions_*.csv.gz
+results/*smoke*
+results/*pilot*
+results/*_console.log
+results/run.log
+
+# Salidas de la revisión rápida (--stage demo / quick): se regeneran en segundos
+revision/
+
+# Entrega empaquetada
+entrega/*.zip
+.agents/
+CLAUDE.md

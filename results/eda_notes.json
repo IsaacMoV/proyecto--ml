@@ -1,0 +1,93 @@
+{
+  "filas_desarrollo": 140273,
+  "proporcion_ataque_desarrollo": 0.6806227855681422,
+  "pares_spearman_abs_ge_0.95": [
+    {
+      "a": "is_ftp_login",
+      "b": "ct_ftp_cmd",
+      "rho": 1.0
+    },
+    {
+      "a": "trans_depth",
+      "b": "ct_flw_http_mthd",
+      "rho": 1.0
+    },
+    {
+      "a": "tcprtt",
+      "b": "synack",
+      "rho": 0.997
+    },
+    {
+      "a": "tcprtt",
+      "b": "ackdat",
+      "rho": 0.994
+    },
+    {
+      "a": "swin",
+      "b": "dwin",
+      "rho": 0.99
+    },
+    {
+      "a": "dpkts",
+      "b": "dbytes",
+      "rho": 0.99
+    },
+    {
+      "a": "synack",
+      "b": "ackdat",
+      "rho": 0.984
+    },
+    {
+      "a": "dbytes",
+      "b": "dmean",
+      "rho": 0.963
+    },
+    {
+      "a": "dload",
+      "b": "dmean",
+      "rho": 0.963
+    },
+    {
+      "a": "rate",
+      "b": "sload",
+      "rho": 0.961
+    },
+    {
+      "a": "dttl",
+      "b": "dinpkt",
+      "rho": 0.959
+    },
+    {
+      "a": "dpkts",
+      "b": "dloss",
+      "rho": 0.956
+    },
+    {
+      "a": "sloss",
+      "b": "dloss",
+      "rho": 0.955
+    },
+    {
+      "a": "rate",
+      "b": "sinpkt",
+      "rho": -0.95
+    }
+  ],
+  "variables_asimetria_gt_10": 14,
+  "mediana_prop_fuera_iqr": 0.10058243567899738,
+  "top_asociadas_label": {
+    "sttl": 0.732,
+    "ct_state_ttl": 0.643,
+    "dload": -0.625,
+    "dmean": -0.546,
+    "dbytes": -0.49,
+    "dpkts": -0.484,
+    "ct_dst_sport_ltm": 0.43,
+    "dloss": -0.388
+  },
+  "categorias_con_menos_de_20": {
+    "proto": 4,
+    "service": 2,
+    "state": 3
+  }
+}

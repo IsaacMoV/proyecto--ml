@@ -1,0 +1,72 @@
+{
+  "filas": 30000,
+  "folds": 3,
+  "params": {
+    "alpha": 0.0001,
+    "hidden_layer_sizes": [
+      64,
+      32
+    ],
+    "learning_rate_init": 0.003
+  },
+  "variantes": {
+    "proyecto (partición interna sin grupos)": {
+      "ap": [
+        0.99414,
+        0.99495,
+        0.99451
+      ],
+      "roc": [
+        0.98796,
+        0.98951,
+        0.98851
+      ],
+      "f1_macro": [
+        0.93306,
+        0.93769,
+        0.93182
+      ],
+      "ap_media": 0.9945348067771073,
+      "epocas": [
+        9,
+        28,
+        12
+      ],
+      "mejor_accuracy_interna": [
+        0.948,
+        0.9445,
+        0.948
+      ]
+    },
+    "corregido (partición interna por grupos)": {
+      "ap": [
+        0.99467,
+        0.99497,
+        0.99435
+      ],
+      "roc": [
+        0.989,
+        0.9895,
+        0.98814
+      ],
+      "f1_macro": [
+        0.93703,
+        0.93466,
+        0.92964
+      ],
+      "ap_media": 0.9946649268862352,
+      "epocas": [
+        12,
+        17,
+        13
+      ],
+      "mejor_accuracy_interna": [
+        0.9475,
+        0.9465,
+        0.951
+      ]
+    }
+  },
+  "lectura": "Exploratorio, una semilla, muestra de 30,000 filas. La accuracy interna del proyecto está medida con gemelos en el entrenamiento interno; la de la variante corregida, sin ellos. Las métricas de los folds externos son honestas en ambos casos.",
+  "segundos": 7.3
+}

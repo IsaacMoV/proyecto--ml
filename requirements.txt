@@ -1,0 +1,11 @@
+# Dependencias de la revisión rápida y de la aplicación: `--stage demo`, `--stage quick` y `streamlit run app.py`.
+# Es también el archivo que instala Streamlit Community Cloud.
+# Para reproducir todos los modelos, las ablaciones y el reporte: requirements-full.txt.
+# Versiones instaladas y probadas en Python 3.12.4 (macOS arm64, Apple M1).
+numpy==2.5.5
+pandas==3.1.1
+scikit-learn==1.9.1
+joblib==1.6.0
+PyYAML==6.0.3
+streamlit==1.67.0
+altair==6.3.0

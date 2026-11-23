@@ -1,0 +1,118 @@
+{
+  "generado": "2026-11-23T01:55:46+00:00",
+  "alcance": "Análisis descriptivo posterior a la evaluación única en test. Usa las predicciones históricas y el umbral congelado de validación; no carga, ajusta ni selecciona modelos.",
+  "entradas_sha256": {
+    "artifacts/final/frozen.json": "d9b06c761e32f514606ebd59f23bff212632e4862247fc4d538f1df9108cf7dc",
+    "results/predictions_test.csv.gz": "702c44928e7ae0707daa48aa081fb43d7a7c1026d1b62eacf1f34514d46ab533",
+    "data/raw/UNSW_NB15_training-set.csv": "bec7dd5ec88dc2a0ccc7a07879d338395ed7421750f675fd0339e07dfe0648fa",
+    "data/raw/UNSW_NB15_testing-set.csv": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559"
+  },
+  "criterio_exacto": "Los 42 predictores idénticos, valor a valor, a los de alguna fila del CSV oficial de entrenamiento (desarrollo + validación). No intervienen id, label ni attack_cat.",
+  "criterio_aproximado": {
+    "redondeadas_a_1_cifra_significativa": [
+      "dur",
+      "spkts",
+      "dpkts",
+      "sbytes",
+      "dbytes",
+      "rate",
+      "sttl",
+      "dttl",
+      "sload",
+      "dload",
+      "sloss",
+      "dloss",
+      "sinpkt",
+      "dinpkt",
+      "sjit",
+      "djit",
+      "swin",
+      "stcpb",
+      "dtcpb",
+      "dwin",
+      "tcprtt",
+      "synack",
+      "ackdat",
+      "smean",
+      "dmean",
+      "trans_depth",
+      "response_body_len",
+      "ct_srv_src",
+      "ct_state_ttl",
+      "ct_dst_ltm",
+      "ct_src_dport_ltm",
+      "ct_dst_sport_ltm",
+      "ct_dst_src_ltm",
+      "is_ftp_login",
+      "ct_ftp_cmd",
+      "ct_flw_http_mthd",
+      "ct_src_ltm",
+      "ct_srv_dst",
+      "is_sm_ips_ports"
+    ],
+    "comparadas_exactamente": [
+      "proto",
+      "service",
+      "state"
+    ],
+    "redondeo": "numpy.round sobre x / 10^floor(log10 x) (mitad al par); el 0 se conserva",
+    "caracter": "Exploratorio. Puede agrupar flujos distintos: p. ej. sttl 252 y 254 se vuelven 300, y conteos ct_* de 15 a 25 se vuelven 20. Criterio fijado en la auditoría del 16 de noviembre antes de calcularlo (allí unido con un nivel de 2 cifras; aquí solo 1 cifra)."
+  },
+  "coincidencias": {
+    "filas_test": 82332,
+    "exactas": 8541,
+    "combinaciones_exactas_distintas": 1302,
+    "exactas_con_desarrollo": 6909,
+    "exactas_solo_con_validacion": 1632,
+    "aproximadas_incluidas_exactas": 17137,
+    "solo_aproximadas": 8596,
+    "sin_ninguna": 65195
+  },
+  "identidad": "Los CSV no incluyen IP, puertos ni marcas de tiempo: no permiten saber si una coincidencia de predictores es la misma conexión repetida o dos conexiones distintas con los mismos valores.",
+  "mlp_parada_temprana": {
+    "que_es": "train_test_split(test_size=0.1, stratify=label) sobre las 140,273 filas de desarrollo, como hace MLPClassifier(early_stopping=True) dentro de cada ajuste; proporción de la validación interna con una coincidencia exacta de predictores en el entrenamiento interno. Simulación con semillas 0-4: no es la partición exacta del modelo guardado (allí se hace sobre cada fold).",
+    "validation_fraction": 0.1,
+    "proporciones": [
+      0.4778300541773596,
+      0.4663530082691759,
+      0.4707727402338181,
+      0.47946963216424293,
+      0.47497861420017107
+    ],
+    "proporcion_media": 0.47388080980895353
+  },
+  "comprobaciones": [
+    {
+      "comprobacion": "filas: oficial = solo exactas + solo aproximadas + sin ninguna",
+      "ok": true
+    },
+    {
+      "comprobacion": "filas: sin exactas = solo aproximadas + sin ninguna",
+      "ok": true
+    },
+    {
+      "comprobacion": "ataques: oficial = solo exactas + solo aproximadas + sin ninguna",
+      "ok": true
+    },
+    {
+      "comprobacion": "ataques: sin exactas = solo aproximadas + sin ninguna",
+      "ok": true
+    },
+    {
+      "comprobacion": "ataques + normales = filas en cada corte",
+      "ok": true
+    },
+    {
+      "comprobacion": "oficial = 82,332 filas y 45,332 ataques del CSV",
+      "ok": true
+    },
+    {
+      "comprobacion": "ninguna combinación de predictores está a la vez en desarrollo y en validación",
+      "ok": true
+    },
+    {
+      "comprobacion": "oficial y sin exactas reproducen results/metrics_final.csv (diferencia < 1e-12)",
+      "ok": true
+    }
+  ]
+}

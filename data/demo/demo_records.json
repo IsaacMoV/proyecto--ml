@@ -1,0 +1,12 @@
+{
+  "origen": "Partición oficial de test de UNSW-NB15 (Moustafa y Slay, 2015), filas sin coincidencia de predictores con training.",
+  "semilla": 42,
+  "filas": 3300,
+  "sha256": "d5ba9b9d4935240888597cf77d99f01c64254b5336462200d59c6b9c8087712e",
+  "escenarios": {
+    "representativo": "Muestra aleatoria; conserva la mezcla de clases del conjunto de origen. El orden es aleatorio, no cronológico.",
+    "rafaga_dos": "PEDAGÓGICO: orden y mezcla alterados a propósito (normal, bloque de DoS, normal).",
+    "reconocimiento": "PEDAGÓGICO: normal, bloque de Reconnaissance, normal.",
+    "familias_dificiles": "PEDAGÓGICO: mitad normal y mitad familias minoritarias, barajadas."
+  }
+}

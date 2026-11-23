@@ -1,0 +1,1086 @@
+{
+  "modelos": {
+    "lgbm": {
+      "tarea": "binario",
+      "esquema_registrado_en": "preprocesador",
+      "columnas_de_entrada": 42,
+      "mediana_max_dif_vs_desarrollo": 0.0,
+      "mediana_max_dif_vs_training_completo": 10400.5,
+      "mediana_max_dif_vs_training_mas_test": 146132.9375,
+      "categorias_onehot == desarrollo": true,
+      "categorias_solo_de_test_presentes": [],
+      "filas_de_ajuste_segun_el_estimador": "el estimador no conserva este dato"
+    },
+    "xgb": {
+      "tarea": "binario",
+      "esquema_registrado_en": "preprocesador",
+      "columnas_de_entrada": 42,
+      "mediana_max_dif_vs_desarrollo": 0.0,
+      "mediana_max_dif_vs_training_completo": 10400.5,
+      "mediana_max_dif_vs_training_mas_test": 146132.9375,
+      "categorias_onehot == desarrollo": true,
+      "categorias_solo_de_test_presentes": [],
+      "filas_de_ajuste_segun_el_estimador": "el estimador no conserva este dato"
+    },
+    "hgb": {
+      "tarea": "binario",
+      "esquema_registrado_en": "estimador final",
+      "columnas_de_entrada": 42,
+      "categorias == desarrollo": true,
+      "filas_de_ajuste_segun_el_estimador": "el estimador no conserva este dato"
+    },
+    "rf": {
+      "tarea": "binario",
+      "esquema_registrado_en": "preprocesador",
+      "columnas_de_entrada": 42,
+      "mediana_max_dif_vs_desarrollo": 0.0,
+      "mediana_max_dif_vs_training_completo": 10400.5,
+      "mediana_max_dif_vs_training_mas_test": 146132.9375,
+      "categorias_onehot == desarrollo": true,
+      "categorias_solo_de_test_presentes": [],
+      "filas_de_ajuste_segun_el_estimador": "el estimador no conserva este dato"
+    },
+    "et": {
+      "tarea": "binario",
+      "esquema_registrado_en": "preprocesador",
+      "columnas_de_entrada": 42,
+      "mediana_max_dif_vs_desarrollo": 0.0,
+      "mediana_max_dif_vs_training_completo": 10400.5,
+      "mediana_max_dif_vs_training_mas_test": 146132.9375,
+      "categorias_onehot == desarrollo": true,
+      "categorias_solo_de_test_presentes": [],
+      "filas_de_ajuste_segun_el_estimador": 140273
+    },
+    "gb": {
+      "tarea": "binario",
+      "esquema_registrado_en": "preprocesador",
+      "columnas_de_entrada": 42,
+      "mediana_max_dif_vs_desarrollo": 0.0,
+      "mediana_max_dif_vs_training_completo": 10400.5,
+      "mediana_max_dif_vs_training_mas_test": 146132.9375,
+      "categorias_onehot == desarrollo": true,
+      "categorias_solo_de_test_presentes": [],
+      "prior_inicial_ataque": 0.6806227855681422,
+      "filas_de_ajuste_segun_el_estimador": 140273
+    },
+    "mlp": {
+      "tarea": "binario",
+      "esquema_registrado_en": "preprocesador",
+      "columnas_de_entrada": 42,
+      "mediana_max_dif_vs_desarrollo": 0.0,
+      "mediana_max_dif_vs_training_completo": 10400.5,
+      "mediana_max_dif_vs_training_mas_test": 146132.9375,
+      "media_max_dif_vs_desarrollo": 0.0,
+      "var_max_dif_vs_desarrollo": 0.0,
+      "media_max_dif_vs_training_completo": 0.006221327145309097,
+      "var_max_dif_vs_training_completo": 0.053094384949801565,
+      "media_max_dif_vs_training_mas_test": 0.35777761097295446,
+      "var_max_dif_vs_training_mas_test": 0.6825010248406471,
+      "categorias_onehot == desarrollo": true,
+      "categorias_solo_de_test_presentes": [],
+      "filas_entrenamiento_interno (t_/n_iter_)": 126245,
+      "esperado_90pct_de_desarrollo": 126245,
+      "filas_de_ajuste_segun_el_estimador": "el estimador no conserva este dato"
+    },
+    "knn": {
+      "tarea": "binario",
+      "esquema_registrado_en": "preprocesador",
+      "columnas_de_entrada": 42,
+      "mediana_max_dif_vs_desarrollo": 0.0,
+      "mediana_max_dif_vs_training_completo": 10400.5,
+      "mediana_max_dif_vs_training_mas_test": 146132.9375,
+      "media_max_dif_vs_desarrollo": 0.0,
+      "var_max_dif_vs_desarrollo": 0.0,
+      "media_max_dif_vs_training_completo": 0.006221327145309097,
+      "var_max_dif_vs_training_completo": 0.053094384949801565,
+      "media_max_dif_vs_training_mas_test": 0.35777761097295446,
+      "var_max_dif_vs_training_mas_test": 0.6825010248406471,
+      "categorias_onehot == desarrollo": true,
+      "categorias_solo_de_test_presentes": [],
+      "filas_de_ajuste_segun_el_estimador": 140273
+    },
+    "ada": {
+      "tarea": "binario",
+      "esquema_registrado_en": "preprocesador",
+      "columnas_de_entrada": 42,
+      "mediana_max_dif_vs_desarrollo": 0.0,
+      "mediana_max_dif_vs_training_completo": 10400.5,
+      "mediana_max_dif_vs_training_mas_test": 146132.9375,
+      "categorias_onehot == desarrollo": true,
+      "categorias_solo_de_test_presentes": [],
+      "filas_de_ajuste_segun_el_estimador": 140273
+    },
+    "tree": {
+      "tarea": "binario",
+      "esquema_registrado_en": "preprocesador",
+      "columnas_de_entrada": 42,
+      "mediana_max_dif_vs_desarrollo": 0.0,
+      "mediana_max_dif_vs_training_completo": 10400.5,
+      "mediana_max_dif_vs_training_mas_test": 146132.9375,
+      "categorias_onehot == desarrollo": true,
+      "categorias_solo_de_test_presentes": [],
+      "filas_de_ajuste_segun_el_estimador": 140273
+    },
+    "logreg": {
+      "tarea": "binario",
+      "esquema_registrado_en": "preprocesador",
+      "columnas_de_entrada": 42,
+      "mediana_max_dif_vs_desarrollo": 0.0,
+      "mediana_max_dif_vs_training_completo": 10400.5,
+      "mediana_max_dif_vs_training_mas_test": 146132.9375,
+      "media_max_dif_vs_desarrollo": 0.0,
+      "var_max_dif_vs_desarrollo": 0.0,
+      "media_max_dif_vs_training_completo": 0.006221327145309097,
+      "var_max_dif_vs_training_completo": 0.053094384949801565,
+      "media_max_dif_vs_training_mas_test": 0.35777761097295446,
+      "var_max_dif_vs_training_mas_test": 0.6825010248406471,
+      "categorias_onehot == desarrollo": true,
+      "categorias_solo_de_test_presentes": [],
+      "filas_de_ajuste_segun_el_estimador": "el estimador no conserva este dato"
+    },
+    "linsvc": {
+      "tarea": "binario",
+      "esquema_registrado_en": "preprocesador",
+      "columnas_de_entrada": 42,
+      "mediana_max_dif_vs_desarrollo": 0.0,
+      "mediana_max_dif_vs_training_completo": 10400.5,
+      "mediana_max_dif_vs_training_mas_test": 146132.9375,
+      "media_max_dif_vs_desarrollo": 0.0,
+      "var_max_dif_vs_desarrollo": 0.0,
+      "media_max_dif_vs_training_completo": 0.006221327145309097,
+      "var_max_dif_vs_training_completo": 0.053094384949801565,
+      "media_max_dif_vs_training_mas_test": 0.35777761097295446,
+      "var_max_dif_vs_training_mas_test": 0.6825010248406471,
+      "categorias_onehot == desarrollo": true,
+      "categorias_solo_de_test_presentes": [],
+      "filas_de_ajuste_segun_el_estimador": "el estimador no conserva este dato"
+    },
+    "sgd": {
+      "tarea": "binario",
+      "esquema_registrado_en": "preprocesador",
+      "columnas_de_entrada": 42,
+      "mediana_max_dif_vs_desarrollo": 0.0,
+      "mediana_max_dif_vs_training_completo": 10400.5,
+      "mediana_max_dif_vs_training_mas_test": 146132.9375,
+      "media_max_dif_vs_desarrollo": 0.0,
+      "var_max_dif_vs_desarrollo": 0.0,
+      "media_max_dif_vs_training_completo": 0.006221327145309097,
+      "var_max_dif_vs_training_completo": 0.053094384949801565,
+      "media_max_dif_vs_training_mas_test": 0.35777761097295446,
+      "var_max_dif_vs_training_mas_test": 0.6825010248406471,
+      "categorias_onehot == desarrollo": true,
+      "categorias_solo_de_test_presentes": [],
+      "filas_de_ajuste_segun_el_estimador": 140273
+    },
+    "gnb": {
+      "tarea": "binario",
+      "esquema_registrado_en": "preprocesador",
+      "columnas_de_entrada": 42,
+      "mediana_max_dif_vs_desarrollo": 0.0,
+      "mediana_max_dif_vs_training_completo": 10400.5,
+      "mediana_max_dif_vs_training_mas_test": 146132.9375,
+      "media_max_dif_vs_desarrollo": 0.0,
+      "var_max_dif_vs_desarrollo": 0.0,
+      "media_max_dif_vs_training_completo": 0.006221327145309097,
+      "var_max_dif_vs_training_completo": 0.053094384949801565,
+      "media_max_dif_vs_training_mas_test": 0.35777761097295446,
+      "var_max_dif_vs_training_mas_test": 0.6825010248406471,
+      "categorias_onehot == desarrollo": true,
+      "categorias_solo_de_test_presentes": [],
+      "filas_de_ajuste_segun_el_estimador": 140273
+    },
+    "dummy": {
+      "tarea": "binario",
+      "esquema_registrado_en": "preprocesador",
+      "columnas_de_entrada": 42,
+      "mediana_max_dif_vs_desarrollo": 0.0,
+      "mediana_max_dif_vs_training_completo": 10400.5,
+      "mediana_max_dif_vs_training_mas_test": 146132.9375,
+      "categorias_onehot == desarrollo": true,
+      "categorias_solo_de_test_presentes": [],
+      "class_prior_ataque": 0.6806227855681422,
+      "filas_de_ajuste_segun_el_estimador": "el estimador no conserva este dato"
+    },
+    "mc_rf": {
+      "tarea": "multiclase",
+      "esquema_registrado_en": "preprocesador",
+      "columnas_de_entrada": 42,
+      "mediana_max_dif_vs_desarrollo": 0.0,
+      "mediana_max_dif_vs_training_completo": 10400.5,
+      "mediana_max_dif_vs_training_mas_test": 146132.9375,
+      "categorias_onehot == desarrollo": true,
+      "categorias_solo_de_test_presentes": [],
+      "filas_de_ajuste_segun_el_estimador": "el estimador no conserva este dato",
+      "clases": [
+        "Analysis",
+        "Backdoor",
+        "DoS",
+        "Exploits",
+        "Fuzzers",
+        "Generic",
+        "Normal",
+        "Reconnaissance",
+        "Shellcode",
+        "Worms"
+      ]
+    },
+    "mc_hgb": {
+      "tarea": "multiclase",
+      "esquema_registrado_en": "estimador final",
+      "columnas_de_entrada": 42,
+      "categorias == desarrollo": true,
+      "filas_de_ajuste_segun_el_estimador": "el estimador no conserva este dato",
+      "clases": [
+        "Analysis",
+        "Backdoor",
+        "DoS",
+        "Exploits",
+        "Fuzzers",
+        "Generic",
+        "Normal",
+        "Reconnaissance",
+        "Shellcode",
+        "Worms"
+      ]
+    },
+    "mc_logreg": {
+      "tarea": "multiclase",
+      "esquema_registrado_en": "preprocesador",
+      "columnas_de_entrada": 42,
+      "mediana_max_dif_vs_desarrollo": 0.0,
+      "mediana_max_dif_vs_training_completo": 10400.5,
+      "mediana_max_dif_vs_training_mas_test": 146132.9375,
+      "media_max_dif_vs_desarrollo": 0.0,
+      "var_max_dif_vs_desarrollo": 0.0,
+      "media_max_dif_vs_training_completo": 0.006221327145309097,
+      "var_max_dif_vs_training_completo": 0.053094384949801565,
+      "media_max_dif_vs_training_mas_test": 0.35777761097295446,
+      "var_max_dif_vs_training_mas_test": 0.6825010248406471,
+      "categorias_onehot == desarrollo": true,
+      "categorias_solo_de_test_presentes": [],
+      "filas_de_ajuste_segun_el_estimador": "el estimador no conserva este dato",
+      "clases": [
+        "Analysis",
+        "Backdoor",
+        "DoS",
+        "Exploits",
+        "Fuzzers",
+        "Generic",
+        "Normal",
+        "Reconnaissance",
+        "Shellcode",
+        "Worms"
+      ]
+    }
+  },
+  "poder_discriminante_de_las_referencias": {
+    "medianas_que_difieren_dev_vs_training": 6,
+    "max_dif_media_log_dev_vs_training": 0.006221327145309097,
+    "max_dif_media_log_dev_vs_training_mas_test": 0.35777761097295446,
+    "categorias_en_training_ausentes_en_dev": {
+      "proto": [],
+      "service": [],
+      "state": [
+        "PAR"
+      ]
+    },
+    "categorias_en_test_ausentes_en_dev": {
+      "proto": [],
+      "service": [],
+      "state": [
+        "ACC",
+        "CLO"
+      ]
+    }
+  },
+  "reajuste": {
+    "gb": {
+      "segundos": 112.8,
+      "max_dif_reajuste_vs_artefacto": 0.0,
+      "max_dif_artefacto_vs_csv_de_validacion": 0.0,
+      "umbral_recalculado == congelado": true
+    },
+    "tree": {
+      "segundos": 2.2,
+      "max_dif_reajuste_vs_artefacto": 0.0,
+      "max_dif_artefacto_vs_csv_de_validacion": 0.0,
+      "umbral_recalculado == congelado": true
+    },
+    "gnb": {
+      "segundos": 1.1,
+      "max_dif_reajuste_vs_artefacto": 0.0,
+      "max_dif_artefacto_vs_csv_de_validacion": 0.0,
+      "umbral_recalculado == congelado": true
+    },
+    "dummy": {
+      "segundos": 0.7,
+      "max_dif_reajuste_vs_artefacto": 0.0,
+      "max_dif_artefacto_vs_csv_de_validacion": 0.0,
+      "umbral_recalculado == congelado": true
+    },
+    "control_tree_con_training_completo": {
+      "max_dif_vs_artefacto": 0.95
+    }
+  },
+  "cv_reproducida": {
+    "dummy": {
+      "params": "{\"strategy\": \"prior\"}",
+      "mean_ap_historico": 0.6806227854707532,
+      "mean_ap_ahora": 0.6806227854707532,
+      "max_dif_en_5_metricas": 0.0,
+      "segundos": 4.1
+    },
+    "gnb": {
+      "params": "{\"var_smoothing\": 1e-06}",
+      "mean_ap_historico": 0.9647863278198333,
+      "mean_ap_ahora": 0.9647863278198333,
+      "max_dif_en_5_metricas": 0.0,
+      "segundos": 3.0
+    },
+    "tree": {
+      "params": "{\"class_weight\": null, \"max_depth\": 20, \"min_samples_leaf\": 50}",
+      "mean_ap_historico": 0.9933057243009553,
+      "mean_ap_ahora": 0.9933057243009553,
+      "max_dif_en_5_metricas": 0.0,
+      "segundos": 5.0
+    },
+    "logreg": {
+      "params": "{\"C\": 100, \"class_weight\": \"balanced\"}",
+      "mean_ap_historico": 0.9932790423599398,
+      "mean_ap_ahora": 0.9932790423599398,
+      "max_dif_en_5_metricas": 0.0,
+      "segundos": 36.6
+    }
+  },
+  "espacios": {
+    "dummy": {
+      "planificadas_ahora": 2,
+      "en_tabla_historica": 2,
+      "mismo_orden_y_valores": true
+    },
+    "logreg": {
+      "planificadas_ahora": 10,
+      "en_tabla_historica": 10,
+      "mismo_orden_y_valores": true
+    },
+    "sgd": {
+      "planificadas_ahora": 12,
+      "en_tabla_historica": 12,
+      "mismo_orden_y_valores": true
+    },
+    "linsvc": {
+      "planificadas_ahora": 8,
+      "en_tabla_historica": 8,
+      "mismo_orden_y_valores": true
+    },
+    "knn": {
+      "planificadas_ahora": 4,
+      "en_tabla_historica": 2,
+      "mismo_orden_y_valores": true
+    },
+    "tree": {
+      "planificadas_ahora": 12,
+      "en_tabla_historica": 12,
+      "mismo_orden_y_valores": true
+    },
+    "rf": {
+      "planificadas_ahora": 8,
+      "en_tabla_historica": 8,
+      "mismo_orden_y_valores": true
+    },
+    "et": {
+      "planificadas_ahora": 8,
+      "en_tabla_historica": 8,
+      "mismo_orden_y_valores": true
+    },
+    "gnb": {
+      "planificadas_ahora": 8,
+      "en_tabla_historica": 8,
+      "mismo_orden_y_valores": true
+    },
+    "ada": {
+      "planificadas_ahora": 8,
+      "en_tabla_historica": 8,
+      "mismo_orden_y_valores": true
+    },
+    "gb": {
+      "planificadas_ahora": 8,
+      "en_tabla_historica": 7,
+      "mismo_orden_y_valores": true
+    },
+    "hgb": {
+      "planificadas_ahora": 8,
+      "en_tabla_historica": 8,
+      "mismo_orden_y_valores": true
+    },
+    "mlp": {
+      "planificadas_ahora": 12,
+      "en_tabla_historica": 12,
+      "mismo_orden_y_valores": true
+    },
+    "xgb": {
+      "planificadas_ahora": 12,
+      "en_tabla_historica": 12,
+      "mismo_orden_y_valores": true
+    },
+    "lgbm": {
+      "planificadas_ahora": 12,
+      "en_tabla_historica": 12,
+      "mismo_orden_y_valores": true
+    }
+  },
+  "fila_posterior": {
+    "filas": 1,
+    "detalle": [
+      {
+        "model": "knn",
+        "params": "{\"n_neighbors\": 21, \"p\": 2, \"weights\": \"distance\"}",
+        "mean_ap": 0.9939940415703299,
+        "timestamp": "2026-11-17T02:43:59+00:00"
+      }
+    ],
+    "estaba_en_el_plan_original_de_knn": true,
+    "cambiaria_la_mejor_config_de_knn": false
+  },
+  "seleccion": {
+    "ap_validacion_recalculado": {
+      "lgbm": 0.9969130123982591,
+      "xgb": 0.9968176318730192,
+      "hgb": 0.9967029333208866,
+      "rf": 0.996697331389313,
+      "et": 0.9964945066451908,
+      "gb": 0.9958352637913201,
+      "mlp": 0.9954543265214881,
+      "knn": 0.9952882614642609,
+      "ada": 0.9943390265915952,
+      "tree": 0.9928328523467885,
+      "logreg": 0.9935916394629701,
+      "linsvc": 0.9933613567594645,
+      "sgd": 0.9927692349845358,
+      "gnb": 0.9651007759448361,
+      "dummy": 0.680620508725904
+    },
+    "empatados": [
+      "hgb",
+      "rf",
+      "et",
+      "gb"
+    ],
+    "campeon": "gb",
+    "umbrales_distintos": [],
+    "entradas_usadas": "results/predictions_val_final.csv.gz + latencia y tamaño de frozen.json; ningún dato de test"
+  },
+  "mlp": {
+    "early_stopping": true,
+    "validation_fraction": 0.1,
+    "n_iter_": 19,
+    "max_iter": 60,
+    "n_iter_no_change": 5,
+    "accuracy_validacion_interna_por_epoca": [
+      0.94625,
+      0.94718,
+      0.94725,
+      0.94518,
+      0.94839,
+      0.94803,
+      0.94789,
+      0.94597,
+      0.94782,
+      0.9491,
+      0.9486,
+      0.94682,
+      0.95231,
+      0.94625,
+      0.95017,
+      0.94818,
+      0.95003,
+      0.9501,
+      0.95017
+    ],
+    "mejor_accuracy_validacion_interna (con gemelos en el entrenamiento interno)": 0.9523096663815227,
+    "accuracy_validacion_de_decision_externa_agrupada_umbral_0.5": 0.9475305121478271
+  },
+  "segundos_totales": 175.0,
+  "comprobaciones": [
+    {
+      "control": "[lgbm] entrada == 42 predictores; sin id, label ni attack_cat",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[lgbm] medianas del imputador == desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[lgbm] categorías one-hot == desarrollo (sin las exclusivas de test)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[xgb] entrada == 42 predictores; sin id, label ni attack_cat",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[xgb] medianas del imputador == desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[xgb] categorías one-hot == desarrollo (sin las exclusivas de test)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[hgb] entrada == 42 predictores; sin id, label ni attack_cat",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[hgb] categorías nativas aprendidas == categorías de desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[rf] entrada == 42 predictores; sin id, label ni attack_cat",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[rf] medianas del imputador == desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[rf] categorías one-hot == desarrollo (sin las exclusivas de test)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[et] entrada == 42 predictores; sin id, label ni attack_cat",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[et] medianas del imputador == desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[et] categorías one-hot == desarrollo (sin las exclusivas de test)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[et] el estimador registra 140,273 filas de ajuste (desarrollo)",
+      "pasa": true,
+      "detalle": "140273"
+    },
+    {
+      "control": "[gb] entrada == 42 predictores; sin id, label ni attack_cat",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[gb] medianas del imputador == desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[gb] categorías one-hot == desarrollo (sin las exclusivas de test)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[gb] el estimador registra 140,273 filas de ajuste (desarrollo)",
+      "pasa": true,
+      "detalle": "140273"
+    },
+    {
+      "control": "[mlp] entrada == 42 predictores; sin id, label ni attack_cat",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[mlp] medianas del imputador == desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[mlp] media/varianza del escalador == desarrollo y != training completo ni training+test",
+      "pasa": true,
+      "detalle": "dif. media: dev 0.0e+00, training 6.2e-03, training+test 3.6e-01"
+    },
+    {
+      "control": "[mlp] categorías one-hot == desarrollo (sin las exclusivas de test)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[mlp] entrenamiento interno == 90 % de desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[knn] entrada == 42 predictores; sin id, label ni attack_cat",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[knn] medianas del imputador == desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[knn] media/varianza del escalador == desarrollo y != training completo ni training+test",
+      "pasa": true,
+      "detalle": "dif. media: dev 0.0e+00, training 6.2e-03, training+test 3.6e-01"
+    },
+    {
+      "control": "[knn] categorías one-hot == desarrollo (sin las exclusivas de test)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[knn] el estimador registra 140,273 filas de ajuste (desarrollo)",
+      "pasa": true,
+      "detalle": "140273"
+    },
+    {
+      "control": "[ada] entrada == 42 predictores; sin id, label ni attack_cat",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[ada] medianas del imputador == desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[ada] categorías one-hot == desarrollo (sin las exclusivas de test)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[ada] el estimador registra 140,273 filas de ajuste (desarrollo)",
+      "pasa": true,
+      "detalle": "140273"
+    },
+    {
+      "control": "[tree] entrada == 42 predictores; sin id, label ni attack_cat",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[tree] medianas del imputador == desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[tree] categorías one-hot == desarrollo (sin las exclusivas de test)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[tree] el estimador registra 140,273 filas de ajuste (desarrollo)",
+      "pasa": true,
+      "detalle": "140273"
+    },
+    {
+      "control": "[logreg] entrada == 42 predictores; sin id, label ni attack_cat",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[logreg] medianas del imputador == desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[logreg] media/varianza del escalador == desarrollo y != training completo ni training+test",
+      "pasa": true,
+      "detalle": "dif. media: dev 0.0e+00, training 6.2e-03, training+test 3.6e-01"
+    },
+    {
+      "control": "[logreg] categorías one-hot == desarrollo (sin las exclusivas de test)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[linsvc] entrada == 42 predictores; sin id, label ni attack_cat",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[linsvc] medianas del imputador == desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[linsvc] media/varianza del escalador == desarrollo y != training completo ni training+test",
+      "pasa": true,
+      "detalle": "dif. media: dev 0.0e+00, training 6.2e-03, training+test 3.6e-01"
+    },
+    {
+      "control": "[linsvc] categorías one-hot == desarrollo (sin las exclusivas de test)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[sgd] entrada == 42 predictores; sin id, label ni attack_cat",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[sgd] medianas del imputador == desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[sgd] media/varianza del escalador == desarrollo y != training completo ni training+test",
+      "pasa": true,
+      "detalle": "dif. media: dev 0.0e+00, training 6.2e-03, training+test 3.6e-01"
+    },
+    {
+      "control": "[sgd] categorías one-hot == desarrollo (sin las exclusivas de test)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[sgd] el estimador registra 140,273 filas de ajuste (desarrollo)",
+      "pasa": true,
+      "detalle": "140273"
+    },
+    {
+      "control": "[gnb] entrada == 42 predictores; sin id, label ni attack_cat",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[gnb] medianas del imputador == desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[gnb] media/varianza del escalador == desarrollo y != training completo ni training+test",
+      "pasa": true,
+      "detalle": "dif. media: dev 0.0e+00, training 6.2e-03, training+test 3.6e-01"
+    },
+    {
+      "control": "[gnb] categorías one-hot == desarrollo (sin las exclusivas de test)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[gnb] el estimador registra 140,273 filas de ajuste (desarrollo)",
+      "pasa": true,
+      "detalle": "140273"
+    },
+    {
+      "control": "[dummy] entrada == 42 predictores; sin id, label ni attack_cat",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[dummy] medianas del imputador == desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[dummy] categorías one-hot == desarrollo (sin las exclusivas de test)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[dummy] prior == prevalencia de desarrollo (!= training completo)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[mc_rf] entrada == 42 predictores; sin id, label ni attack_cat",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[mc_rf] medianas del imputador == desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[mc_rf] categorías one-hot == desarrollo (sin las exclusivas de test)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[mc_rf] clases == familias de desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[mc_hgb] entrada == 42 predictores; sin id, label ni attack_cat",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[mc_hgb] categorías nativas aprendidas == categorías de desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[mc_hgb] clases == familias de desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[mc_logreg] entrada == 42 predictores; sin id, label ni attack_cat",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[mc_logreg] medianas del imputador == desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[mc_logreg] media/varianza del escalador == desarrollo y != training completo ni training+test",
+      "pasa": true,
+      "detalle": "dif. media: dev 0.0e+00, training 6.2e-03, training+test 3.6e-01"
+    },
+    {
+      "control": "[mc_logreg] categorías one-hot == desarrollo (sin las exclusivas de test)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[mc_logreg] clases == familias de desarrollo",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "predictions_val_final: mismas filas y etiquetas que la validación de splits.npz",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[gb] reajustado SOLO con desarrollo reproduce los scores del artefacto en validación",
+      "pasa": true,
+      "detalle": "dif. máx. 0.0e+00; 112.8 s"
+    },
+    {
+      "control": "[tree] reajustado SOLO con desarrollo reproduce los scores del artefacto en validación",
+      "pasa": true,
+      "detalle": "dif. máx. 0.0e+00; 2.2 s"
+    },
+    {
+      "control": "[gnb] reajustado SOLO con desarrollo reproduce los scores del artefacto en validación",
+      "pasa": true,
+      "detalle": "dif. máx. 0.0e+00; 1.1 s"
+    },
+    {
+      "control": "[dummy] reajustado SOLO con desarrollo reproduce los scores del artefacto en validación",
+      "pasa": true,
+      "detalle": "dif. máx. 0.0e+00; 0.7 s"
+    },
+    {
+      "control": "Control: árbol reajustado con desarrollo + validación NO reproduce el artefacto (la prueba discrimina)",
+      "pasa": true,
+      "detalle": "dif. máx. 0.950"
+    },
+    {
+      "control": "[dummy] CV con los folds guardados reproduce la fila histórica",
+      "pasa": true,
+      "detalle": "AP 0.680623; dif. máx. 0.0e+00"
+    },
+    {
+      "control": "[gnb] CV con los folds guardados reproduce la fila histórica",
+      "pasa": true,
+      "detalle": "AP 0.964786; dif. máx. 0.0e+00"
+    },
+    {
+      "control": "[tree] CV con los folds guardados reproduce la fila histórica",
+      "pasa": true,
+      "detalle": "AP 0.993306; dif. máx. 0.0e+00"
+    },
+    {
+      "control": "[logreg] CV con los folds guardados reproduce la fila histórica",
+      "pasa": true,
+      "detalle": "AP 0.993279; dif. máx. 0.0e+00"
+    },
+    {
+      "control": "[dummy] el muestreo actual reproduce las 2 configuraciones históricas, en orden",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[logreg] el muestreo actual reproduce las 10 configuraciones históricas, en orden",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[sgd] el muestreo actual reproduce las 12 configuraciones históricas, en orden",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[linsvc] el muestreo actual reproduce las 8 configuraciones históricas, en orden",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[knn] el muestreo actual reproduce las 2 configuraciones históricas, en orden",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[tree] el muestreo actual reproduce las 12 configuraciones históricas, en orden",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[rf] el muestreo actual reproduce las 8 configuraciones históricas, en orden",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[et] el muestreo actual reproduce las 8 configuraciones históricas, en orden",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[gnb] el muestreo actual reproduce las 8 configuraciones históricas, en orden",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[ada] el muestreo actual reproduce las 8 configuraciones históricas, en orden",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[gb] el muestreo actual reproduce las 7 configuraciones históricas, en orden",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[hgb] el muestreo actual reproduce las 8 configuraciones históricas, en orden",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[mlp] el muestreo actual reproduce las 12 configuraciones históricas, en orden",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[xgb] el muestreo actual reproduce las 12 configuraciones históricas, en orden",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[lgbm] el muestreo actual reproduce las 12 configuraciones históricas, en orden",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[lgbm] predecir sobre validación y test no cambia el pipeline (pickle idéntico)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[xgb] predecir sobre validación y test no cambia el pipeline (pickle idéntico)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[hgb] predecir sobre validación y test no cambia el pipeline (pickle idéntico)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[rf] predecir sobre validación y test no cambia el pipeline (pickle idéntico)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[et] predecir sobre validación y test no cambia el pipeline (pickle idéntico)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[gb] predecir sobre validación y test no cambia el pipeline (pickle idéntico)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[mlp] predecir sobre validación y test no cambia el pipeline (pickle idéntico)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[knn] predecir sobre validación y test no cambia el pipeline (pickle idéntico)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[ada] predecir sobre validación y test no cambia el pipeline (pickle idéntico)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[tree] predecir sobre validación y test no cambia el pipeline (pickle idéntico)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[logreg] predecir sobre validación y test no cambia el pipeline (pickle idéntico)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[linsvc] predecir sobre validación y test no cambia el pipeline (pickle idéntico)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[sgd] predecir sobre validación y test no cambia el pipeline (pickle idéntico)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[gnb] predecir sobre validación y test no cambia el pipeline (pickle idéntico)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[dummy] predecir sobre validación y test no cambia el pipeline (pickle idéntico)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[mc_rf] predecir sobre validación y test no cambia el pipeline (pickle idéntico)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[mc_hgb] predecir sobre validación y test no cambia el pipeline (pickle idéntico)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "[mc_logreg] predecir sobre validación y test no cambia el pipeline (pickle idéntico)",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "Campeón recalculado solo con validación == frozen.json",
+      "pasa": true,
+      "detalle": ""
+    },
+    {
+      "control": "Umbrales recalculados solo con validación == frozen.json (15 modelos)",
+      "pasa": true,
+      "detalle": "[]"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "archivos": {
+    "train": {
+      "bom_utf8": true,
+      "separador": ",",
+      "n_columnas_cabecera": 45,
+      "columnas_repetidas": []
+    },
+    "test": {
+      "bom_utf8": true,
+      "separador": ",",
+      "n_columnas_cabecera": 45,
+      "columnas_repetidas": []
+    }
+  },
+  "particiones": {
+    "train": {
+      "filas": 175341,
+      "columnas": 45,
+      "columnas_faltantes": [],
+      "columnas_extra": [],
+      "tipos": {
+        "int64": 30,
+        "float64": 11,
+        "object": 4
+      },
+      "numericas_con_tipo_no_numerico": [],
+      "valores_faltantes": 0,
+      "infinitos": 0,
+      "negativos_por_columna": {},
+      "ttl_fuera_de_0_255": 0,
+      "id_unico": true,
+      "valores_label": [
+        0,
+        1
+      ],
+      "balance_label": {
+        "0": 56000,
+        "1": 119341
+      },
+      "proporcion_ataque": 0.6806223302022916,
+      "familias": {
+        "Normal": 56000,
+        "Generic": 40000,
+        "Exploits": 33393,
+        "Fuzzers": 18184,
+        "DoS": 12264,
+        "Reconnaissance": 10491,
+        "Analysis": 2000,
+        "Backdoor": 1746,
+        "Shellcode": 1133,
+        "Worms": 130
+      },
+      "familias_con_espacios": [],
+      "conflictos_label_vs_attack_cat": 0,
+      "cardinalidad_categoricas": {
+        "proto": 133,
+        "service": 13,
+        "state": 9
+      },
+      "service_guion": 94168,
+      "guion_en_otras_categoricas": {
+        "proto": 0,
+        "state": 0
+      },
+      "valores_indicadoras": {
+        "is_ftp_login": {
+          "0": 172774,
+          "1": 2545,
+          "2": 6,
+          "4": 16
+        },
+        "is_sm_ips_ports": {
+          "0": 172579,
+          "1": 2762
+        }
+      },
+      "auc_de_id_como_predictor": 0.9502375605557662,
+      "duplicados": {
+        "filas_con_predictores_repetidos": 74301,
+        "grupos_unicos": 101040,
+        "grupos_con_conflicto_de_label": 229,
+        "grupos_con_conflicto_de_familia": 1772
+      }
+    },
+    "test": {
+      "filas": 82332,
+      "columnas": 45,
+      "columnas_faltantes": [],
+      "columnas_extra": [],
+      "tipos": {
+        "int64": 30,
+        "float64": 11,
+        "object": 4
+      },
+      "numericas_con_tipo_no_numerico": [],
+      "valores_faltantes": 0,
+      "infinitos": 0,
+      "negativos_por_columna": {},
+      "ttl_fuera_de_0_255": 0,
+      "id_unico": true,
+      "valores_label": [
+        0,
+        1
+      ],
+      "balance_label": {
+        "0": 37000,
+        "1": 45332
+      },
+      "proporcion_ataque": 0.5506000097167566,
+      "familias": {
+        "Normal": 37000,
+        "Generic": 18871,
+        "Exploits": 11132,
+        "Fuzzers": 6062,
+        "DoS": 4089,
+        "Reconnaissance": 3496,
+        "Analysis": 677,
+        "Backdoor": 583,
+        "Shellcode": 378,
+        "Worms": 44
+      },
+      "familias_con_espacios": [],
+      "conflictos_label_vs_attack_cat": 0,
+      "cardinalidad_categoricas": {
+        "proto": 131,
+        "service": 13,
+        "state": 7
+      },
+      "service_guion": 47153,
+      "guion_en_otras_categoricas": {
+        "proto": 0,
+        "state": 0
+      },
+      "valores_indicadoras": {
+        "is_ftp_login": {
+          "0": 81654,
+          "1": 674,
+          "2": 4
+        },
+        "is_sm_ips_ports": {
+          "0": 81416,
+          "1": 916
+        }
+      },
+      "auc_de_id_como_predictor": 0.27512885772475026,
+      "duplicados": {
+        "filas_con_predictores_repetidos": 28386,
+        "grupos_unicos": 53946,
+        "grupos_con_conflicto_de_label": 6,
+        "grupos_con_conflicto_de_familia": 575
+      }
+    }
+  },
+  "diccionario": {
+    "variables_en_diccionario": 49,
+    "en_diccionario_pero_no_en_particiones": [
+      "dsport",
+      "dstip",
+      "ltime",
+      "sport",
+      "srcip",
+      "stime"
+    ],
+    "en_particiones_pero_no_en_diccionario": [
+      "id",
+      "rate"
+    ],
+    "renombradas_diccionario_a_particion": {
+      "smeansz": "smean",
+      "dmeansz": "dmean",
+      "res_bdy_len": "response_body_len",
+      "sintpkt": "sinpkt",
+      "dintpkt": "dinpkt"
+    },
+    "nota": "El diccionario describe la versión completa (49 variables); las particiones omiten IP, puertos y marcas de tiempo, y añaden id y rate."
+  },
+  "entre_particiones": {
+    "mismas_columnas": true,
+    "filas_esperadas_fuente_oficial": {
+      "train": 175341,
+      "test": 82332
+    },
+    "filas_coinciden_con_fuente": {
+      "train": true,
+      "test": true
+    },
+    "filas_test_con_predictores_en_train": 8541,
+    "proporcion_test_con_coincidencia": 0.10373852208132925,
+    "coincidencias_que_son_ataque": 7069,
+    "coincidencias_con_label_distinto_en_train": 524,
+    "categorias_solo_en_test": {
+      "proto": [],
+      "service": [],
+      "state": [
+        "ACC",
+        "CLO"
+      ]
+    }
+  },
+  "esquema_predictores": {
+    "n": 42,
+    "numericas": 39,
+    "categoricas": [
+      "proto",
+      "service",
+      "state"
+    ],
+    "excluidas": [
+      "id",
+      "label",
+      "attack_cat"
+    ]
+  }
+}

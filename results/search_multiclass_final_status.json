@@ -1,0 +1,20 @@
+{
+  "logreg": {
+    "estado": "completo",
+    "planificadas": 4,
+    "ejecutadas_ahora": 4,
+    "segundos_ahora": 256.2
+  },
+  "rf": {
+    "estado": "completo",
+    "planificadas": 4,
+    "ejecutadas_ahora": 4,
+    "segundos_ahora": 107.9
+  },
+  "hgb": {
+    "estado": "completo",
+    "planificadas": 4,
+    "ejecutadas_ahora": 4,
+    "segundos_ahora": 191.4
+  }
+}
