@@ -1,6 +1,7 @@
 # Estado del proyecto
 
-Última actualización: 17 de noviembre de 2026, 19:20 (sensibilidad a coincidencias de predictores train–test, D38; sin reentrenar).
+Última actualización: 30 de noviembre de 2026 (auditoría contra la consigna del curso: presentación, diccionario de
+variables, métricas de entrenamiento y figuras de EDA en el reporte; sin reentrenar ni volver a evaluar).
 
 **Preparado localmente; subida a GitHub y despliegue pendientes a cargo del usuario.**
 
@@ -9,7 +10,8 @@
 - Apple M1, 8 núcleos, 8 GB de RAM; macOS, arm64. Python 3.12.4 en `.venv`. Versiones en
   `requirements.txt` (demo, quick y app), `requirements-full.txt` (reproducción completa) y
   `requirements-dev.txt` (pruebas).
-- El proyecto no es un repositorio Git. No se ha creado ninguno ni se ha publicado nada.
+- El proyecto es un repositorio Git (commit inicial del 22 de noviembre de 2026). `data/raw/` y
+  `results/predictions_*.csv.gz` no se versionan (`.gitignore`): en un clon hay que restaurarlos para el ZIP con datos.
 - Datos en `data/raw/`: las dos particiones oficiales y el diccionario.
 
 ## Completado
@@ -26,9 +28,10 @@
 | Congelación | ✅ | `artifacts/final/frozen.json`, `champion.joblib` (0.14 MB) |
 | Evaluación única en prueba | ✅ | `results/metrics_final.csv`, `results/evaluation_log.json` (0 evaluaciones previas) |
 | Sensibilidad a coincidencias | ✅ | `--stage sensitivity` → `results/sensibilidad_coincidencias.csv` y `.json` (8 de 8 comprobaciones); D38 |
-| Reporte | ✅ | `reports/reporte_tecnico.pdf` (16 páginas: 10 de cuerpo con portada y referencias, 6 de anexos; anexo F nuevo); versión anterior en `reports/historico/` |
+| Reporte | ✅ | `reports/reporte_tecnico.pdf` (21 páginas: portada propia, 10 de cuerpo con referencias y 10 de anexos; anexos G y H nuevos); versiones anteriores en `reports/historico/` |
+| Presentación oral | ✅ | `presentacion/Sentinel_presentacion.pptx` (11 diapositivas, 10 min, reparto 2/3/4/1 entre los dos integrantes; guion en las notas) |
 | Datos de demo | ✅ | `data/demo/demo_records.csv` (3,300 filas de prueba sin coincidencia con entrenamiento) |
-| Pruebas | ✅ | `python -m pytest tests -q`: 53 pasan (34 anteriores, 8 de la revisión rápida y 11 de sensibilidad en `tests/test_sensitivity.py`) |
+| Pruebas | ✅ | `python -m pytest tests -q`: 55 pruebas (34 anteriores, 10 de la revisión en `tests/test_review.py` y 11 de sensibilidad); en un clon sin `data/raw`, 52 pasan y 3 se omiten |
 | Revisión rápida | ✅ | `--stage demo` y `--stage quick`; salidas en `revision/` |
 | Protección de la ejecución final | ✅ | `benchmark`, `tune` y `freeze` sobre `final` se rechazan; ejecuciones nuevas con `--run-id` |
 | App con el modelo final | ✅ | arranque local sin errores; páginas probadas con `AppTest` |
@@ -214,6 +217,28 @@ Verificado en esa revisión:
   byte a byte al del proyecto leyendo la tabla guardada. `--stage sensitivity` sin `data/raw` termina con
   un error que indica qué archivo descargar.
 - PDF inspeccionado página a página: tablas 7, F1 y F2 legibles; la figura de importancias pasó al anexo E (E5).
+
+Revisión del 30 de noviembre de 2026 (auditoría contra «Proyecto Final - Aprendizaje Automático»; sin reentrenar ni
+volver a evaluar):
+
+```bash
+python proyecto_final.py --stage demo              # sin cambios: mismas métricas de la muestra de demo
+python proyecto_final.py --stage report            # 21 páginas: portada, 10 de cuerpo, 10 de anexos
+python -m pytest tests -q                          # 52 pasan, 3 se omiten (sin data/raw en esta copia)
+python scripts/verify_artifacts.py                 # sin discrepancias en lo presente
+```
+
+Cambios:
+
+- Presentación oral nueva en `presentacion/` (la consigna la exige como tercer entregable).
+- Reporte: portada en página propia; anexo G (diccionario de los 42 predictores y de las 3 columnas excluidas);
+  anexo H (todas las métricas de resustitución y validación de los 15 modelos, como la tabla 4 para prueba);
+  figuras E6–E8 (correlación de Spearman, asociación con la etiqueta, ceros y faltantes), que se generaban en `eda`
+  pero no aparecían; «Dra.» en la portada. El cuerpo sigue en 10 páginas sin contar la portada.
+- `--stage report` ya no exige `results/predictions_*.csv.gz` (no versionados): sin ellos reutiliza las figuras
+  `res_*.png` guardadas. En esta copia el `.md` salió idéntico byte a byte al anterior antes de añadir contenido.
+- `scripts/package_submission.py` exige la presentación y deja fuera el PDF de la consigna.
+- Versión anterior del reporte en `reports/historico/reporte_tecnico_2026-11-17.*`.
 
 ## Bloqueos
 

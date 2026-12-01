@@ -14,6 +14,7 @@ from .data import CATEGORICAL, FAMILY, LABEL, NUMERIC, ROOT, get_splits, load_sp
 
 FIG = ROOT / "reports" / "figures"
 RESULTS = ROOT / "results"
+RESULT_FIGURES = ("confusion", "roc_pr", "comparacion", "train_val_test", "importancia", "umbral", "familias", "multiclase")
 C_NORMAL, C_ATTACK, C_NEUTRAL = "#1f8a8a", "#d9480f", "#5c6b7a"   # teal = normal, ámbar-rojo = ataque
 plt.rcParams.update({"figure.dpi": 110, "savefig.dpi": 160, "font.size": 9, "axes.spines.top": False,
                      "axes.spines.right": False, "axes.grid": True, "grid.alpha": 0.25,
@@ -140,10 +141,13 @@ def _load_final() -> dict | None:
         return None
     frozen = json.loads(fpath.read_text(encoding="utf-8"))
     order = sorted(frozen["modelos"], key=lambda k: -frozen["modelos"][k]["val_ap"])
+    # Las predicciones por registro solo sirven para redibujar las figuras res_*.png. No se versionan en Git
+    # (results/predictions_*.csv.gz está en .gitignore): sin ellas el reporte se arma con las figuras ya guardadas.
+    preds_path, val_path = RESULTS / "predictions_test.csv.gz", RESULTS / "predictions_val_final.csv.gz"
     return {"frozen": frozen, "order": order, "champ": frozen["campeon"],
             "metrics": pd.read_csv(RESULTS / "metrics_final.csv"),
-            "preds": pd.read_csv(RESULTS / "predictions_test.csv.gz"),
-            "val": pd.read_csv(RESULTS / "predictions_val_final.csv.gz"),
+            "preds": pd.read_csv(preds_path) if preds_path.exists() else None,
+            "val": pd.read_csv(val_path) if val_path.exists() else None,
             "family": pd.read_csv(RESULTS / "family_detection_test.csv"),
             "perm": pd.read_csv(RESULTS / "permutation_importance_final.csv"),
             # Tabla ya guardada por --stage sensitivity; el reporte no la recalcula (no necesita data/raw).
@@ -307,7 +311,7 @@ def _formula_png(tex: str) -> tuple[str, float]:
 def markdown_to_pdf(md_path, pdf_path) -> dict:
     """Convierte el subconjunto de Markdown del reporte a PDF con fpdf2.
 
-    Devuelve {"paginas", "cuerpo" (páginas antes del primer anexo), "indice" [(título, página)]}.
+    Devuelve {"paginas", "cuerpo" (páginas antes del primer anexo, sin la portada), "indice" [(título, página)]}.
     """
     import re
     from pathlib import Path
@@ -346,7 +350,7 @@ def markdown_to_pdf(md_path, pdf_path) -> dict:
         pdf.multi_cell(width - indent, lh, clean(text), markdown=True, align=align, new_x="LMARGIN", new_y="NEXT")
 
     lines = Path(md_path).read_text(encoding="utf-8").split("\n")
-    i, buf, widths, outline = 0, [], None, []
+    i, buf, widths, aligns, outline = 0, [], None, None, []
 
     def flush():
         if buf:
@@ -358,6 +362,11 @@ def markdown_to_pdf(md_path, pdf_path) -> dict:
         line = lines[i].rstrip()
         if line.startswith("<!-- widths:"):
             widths = tuple(float(x) for x in line[12:-3].split(","))
+        elif m := re.match(r"<!-- align: ([LCR]+) -->", line):
+            aligns = tuple({"L": "LEFT", "C": "CENTER", "R": "RIGHT"}[a] for a in m[1])
+        elif m := re.match(r"<!-- space: (\d+) -->", line):
+            flush()
+            pdf.ln(float(m[1]))
         elif line == "\\newpage":
             flush()
             pdf.add_page()
@@ -397,13 +406,13 @@ def markdown_to_pdf(md_path, pdf_path) -> dict:
             rows = [rows[0]] + rows[2:]     # descarta la fila separadora
             pdf.set_font("dv", "", 7.2)
             with pdf.table(col_widths=widths, line_height=3.9, markdown=True, padding=0.8,
-                           text_align=("LEFT",) + ("CENTER",) * (len(rows[0]) - 1) if widths is None or True else "LEFT",
+                           text_align=aligns or ("LEFT",) + ("CENTER",) * (len(rows[0]) - 1),
                            headings_style=FontFace(emphasis="BOLD", fill_color=(226, 235, 240))) as table:
                 for r in rows:
                     row = table.row()
                     for cell in r:
                         row.cell(clean(cell))
-            widths = None
+            widths = aligns = None
             pdf.ln(2.5)
         elif re.match(r"(- |\d+\. )", line):
             flush()
@@ -431,7 +440,8 @@ def markdown_to_pdf(md_path, pdf_path) -> dict:
     flush()
     pdf.output(str(pdf_path))
     annex = [pg for title, pg in outline if title.startswith("Anexo")]
-    return {"paginas": pdf.page_no(), "cuerpo": annex[0] - 1 if annex else pdf.page_no(), "indice": outline}
+    # Cuerpo = páginas antes del primer anexo, sin contar la portada (página 1 propia).
+    return {"paginas": pdf.page_no(), "cuerpo": (annex[0] - 1 if annex else pdf.page_no()) - 1, "indice": outline}
 
 
 # ============================================================================ reporte
@@ -444,14 +454,113 @@ def _p(v, d=1) -> str:
     return "N/A" if v is None or (isinstance(v, float) and np.isnan(v)) else f"{100 * v:.{d}f} %"
 
 
-def _table(header: list[str], rows: list[list], widths: list[float] | None = None) -> list[str]:
+def _table(header: list[str], rows: list[list], widths: list[float] | None = None, align: str | None = None) -> list[str]:
+    """Tabla Markdown. `align`: una letra por columna (L, C, R); por defecto, la primera a la izquierda y el resto centradas."""
     out = [f"<!-- widths: {','.join(str(w) for w in widths)} -->"] if widths else []
+    out += [f"<!-- align: {align} -->"] if align else []
     out += ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
     return out + ["| " + " | ".join(str(c) for c in r) + " |" for r in rows] + [""]
 
 
 def _params_text(p: dict) -> str:
     return ", ".join(f"{k}={v}" for k, v in p.items())
+
+
+# Diccionario de los 42 predictores, en el orden del archivo. Descripciones traducidas de NUSW-NB15_features.csv
+# (diccionario oficial); `rate` no aparece en él. Grupos como en el diccionario, con proto y rate entre las básicas.
+DICTIONARY = [
+    ("dur", "Básica", "Numérica", "Duración total del flujo (s)"),
+    ("proto", "Básica", "Categórica", "Protocolo de transporte (tcp, udp, …; 133 valores)"),
+    ("service", "Básica", "Categórica", "Servicio de aplicación (http, ftp, dns, …); «-» si no es un servicio común"),
+    ("state", "Básica", "Categórica", "Estado de la conexión según el protocolo (FIN, CON, INT, REQ, …)"),
+    ("spkts", "Básica", "Conteo", "Paquetes de origen a destino"),
+    ("dpkts", "Básica", "Conteo", "Paquetes de destino a origen"),
+    ("sbytes", "Básica", "Conteo", "Bytes de origen a destino"),
+    ("dbytes", "Básica", "Conteo", "Bytes de destino a origen"),
+    ("rate", "Básica", "Numérica", "Tasa del flujo; no descrita en el diccionario oficial"),
+    ("sttl", "Básica", "Numérica", "Time to live (TTL) de origen a destino"),
+    ("dttl", "Básica", "Numérica", "Time to live (TTL) de destino a origen"),
+    ("sload", "Básica", "Numérica", "Carga del origen (bits por segundo)"),
+    ("dload", "Básica", "Numérica", "Carga del destino (bits por segundo)"),
+    ("sloss", "Básica", "Conteo", "Paquetes del origen retransmitidos o descartados"),
+    ("dloss", "Básica", "Conteo", "Paquetes del destino retransmitidos o descartados"),
+    ("sinpkt", "Tiempo", "Numérica", "Tiempo entre llegadas de paquetes del origen (ms)"),
+    ("dinpkt", "Tiempo", "Numérica", "Tiempo entre llegadas de paquetes del destino (ms)"),
+    ("sjit", "Tiempo", "Numérica", "Jitter del origen (ms)"),
+    ("djit", "Tiempo", "Numérica", "Jitter del destino (ms)"),
+    ("swin", "Contenido", "Numérica", "Ventana TCP anunciada por el origen"),
+    ("stcpb", "Contenido", "Numérica", "Número de secuencia TCP base del origen"),
+    ("dtcpb", "Contenido", "Numérica", "Número de secuencia TCP base del destino"),
+    ("dwin", "Contenido", "Numérica", "Ventana TCP anunciada por el destino"),
+    ("tcprtt", "Tiempo", "Numérica", "Tiempo de ida y vuelta del establecimiento TCP (synack + ackdat)"),
+    ("synack", "Tiempo", "Numérica", "Tiempo entre los paquetes SYN y SYN-ACK"),
+    ("ackdat", "Tiempo", "Numérica", "Tiempo entre los paquetes SYN-ACK y ACK"),
+    ("smean", "Contenido", "Numérica", "Tamaño medio de los paquetes enviados por el origen"),
+    ("dmean", "Contenido", "Numérica", "Tamaño medio de los paquetes enviados por el destino"),
+    ("trans_depth", "Contenido", "Conteo", "Profundidad de la transacción HTTP en la conexión (pipelining)"),
+    ("response_body_len", "Contenido", "Conteo", "Tamaño sin comprimir del contenido que devuelve el servidor HTTP"),
+    ("ct_srv_src", "Conexión", "Conteo", "Conexiones con el mismo servicio y origen entre las últimas 100"),
+    ("ct_state_ttl", "Conexión", "Conteo", "Indicador por estado según rangos de TTL de origen y destino"),
+    ("ct_dst_ltm", "Conexión", "Conteo", "Conexiones al mismo destino entre las últimas 100"),
+    ("ct_src_dport_ltm", "Conexión", "Conteo", "Conexiones con el mismo origen y puerto de destino entre las últimas 100"),
+    ("ct_dst_sport_ltm", "Conexión", "Conteo", "Conexiones con el mismo destino y puerto de origen entre las últimas 100"),
+    ("ct_dst_src_ltm", "Conexión", "Conteo", "Conexiones con el mismo origen y destino entre las últimas 100"),
+    ("is_ftp_login", "Conexión", "Binaria*", "1 si la sesión FTP se abrió con usuario y contraseña (*toma también 2 y 4)"),
+    ("ct_ftp_cmd", "Conexión", "Conteo", "Flujos con un comando en la sesión FTP"),
+    ("ct_flw_http_mthd", "Conexión", "Conteo", "Flujos con métodos HTTP como GET o POST"),
+    ("ct_src_ltm", "Conexión", "Conteo", "Conexiones desde el mismo origen entre las últimas 100"),
+    ("ct_srv_dst", "Conexión", "Conteo", "Conexiones con el mismo servicio y destino entre las últimas 100"),
+    ("is_sm_ips_ports", "Conexión", "Binaria", "1 si origen y destino tienen la misma IP y el mismo puerto"),
+]
+EXCLUDED_COLUMNS = [
+    ("id", "Identificador", "Número de fila. Excluido: el archivo está ordenado por clase y por sí solo da AUC 0.95"),
+    ("attack_cat", "Categórica", "Familia de ataque (9 familias y Normal). Objetivo de la extensión multiclase"),
+    ("label", "Binaria", "Objetivo: 0 = normal, 1 = ataque"),
+]
+
+
+def _dictionary_annex() -> list[str]:
+    from .data import PREDICTORS
+    assert [v for v, *_ in DICTIONARY] == PREDICTORS, "el diccionario del reporte no coincide con el esquema de predictores"
+    L = ["## Anexo G. Diccionario de variables"]
+    L += _table(["Variable", "Grupo", "Tipo", "Descripción"],
+                [[f"`{v}`", g, t, d] for v, g, t, d in DICTIONARY], [1.6, 0.9, 0.9, 4.6], align="LLLL")
+    add_rows = _table(["Columna", "Tipo", "Uso"], [[f"`{v}`", t, d] for v, t, d in EXCLUDED_COLUMNS], [1.4, 1.1, 5.5], align="LLL")
+    plural = {"Básica": "básicas", "Contenido": "de contenido", "Tiempo": "de tiempo", "Conexión": "de conexión"}
+    groups = [f"{n} {plural[g]}" for g, n in pd.Series([g for _, g, *_ in DICTIONARY]).value_counts().items()]
+    L.append(f"Tabla G1. Los {len(DICTIONARY)} predictores, en el orden del archivo: "
+             + ", ".join(groups[:-1]) + f" y {groups[-1]}"
+             + ". Descripciones traducidas del diccionario oficial (`NUSW-NB15_features.csv`); los grupos siguen ese diccionario. "
+               "«Conteo» = entero no negativo; las 39 numéricas se transforman con log(1+x) y se estandarizan para los modelos "
+               "sensibles a la escala (sección 3).")
+    L.append("")
+    L += add_rows
+    L.append("Tabla G2. Columnas del archivo que no son predictores.")
+    L.append("")
+    return L
+
+
+def _train_metrics_annex(order: list[str], get, star) -> list[str]:
+    cols = ("accuracy", "precision_ataque", "recall_ataque", "f1_ataque", "f1_macro", "f1_weighted", "roc_auc",
+            "average_precision", "fpr")
+    header = ["Modelo", "Acc.", "Prec.", "Recall", "F1 ataque", "F1 macro", "F1 pond.", "AUC", "AP", "FPR"]
+    widths = [2.3, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    L = ["## Anexo H. Métricas en entrenamiento y validación"]
+    for tag, split, caption in (
+            ("H1", "ajuste_resustitucion", "Entrenamiento (resustitución): cada modelo congelado evaluado sobre las {n:,} filas de "
+                                           "desarrollo con las que se ajustó."),
+            ("H2", "validacion", "Validación de decisión ({n:,} filas), donde se eligieron campeón y umbrales.")):
+        L += _table(header, [[star(k)] + [_n(get(k, split)[c]) for c in cols] for k in order], widths)
+        L.append(f"Tabla {tag}. " + caption.format(n=int(get(order[0], split)["n"]))
+                 + " Umbral elegido en validación para cada modelo; mismas columnas que la tabla 4 (prueba).")
+        L.append("")
+    memo = [k for k in order if get(k, "ajuste_resustitucion")["f1_macro"] >= 0.98]
+    lab = lambda k: star(k).replace("**", "")
+    L.append(", ".join(lab(k) for k in memo[:-1]) + f" y {lab(memo[-1])} casi memorizan el desarrollo (F1 macro ≥ 0.98 en "
+             "resustitución). Por eso los modelos se comparan con validación cruzada, validación y prueba, nunca con estas cifras; "
+             "la diferencia entre resustitución y prueba de cada modelo está en la tabla 6 y la figura E3.")
+    L.append("")
+    return L
 
 
 # Datos de portada: se escriben en configs/default.yaml (bloque `portada`) y se regenera con --stage report.
@@ -475,17 +584,21 @@ def build_markdown(cfg: dict, R: dict | None) -> str:
     add = L.append
 
     # ------------------------------------------------------------------ portada
+    add("<!-- space: 45 -->")
     add("# Sentinel: detección de intrusiones en tráfico de red con UNSW-NB15")
-    add("**Proyecto final de Machine Learning · Clasificación supervisada**")
+    add("**Proyecto final de Aprendizaje de Máquina · Clasificación supervisada**")
     add("")
     add("Licenciatura en Ciencia de Datos, UNAM")
     add("")
+    add("<!-- space: 30 -->")
     cover = cfg.get("portada") or {}
-    L += _table(["Campo", "Dato"], [[name, cover.get(key) or f"**[COMPLETAR: {hint}]**"] for name, key, hint in _cover_rows(cover)], [1, 3])
+    L += _table(["Campo", "Dato"], [[name, cover.get(key) or f"**[COMPLETAR: {hint}]**"] for name, key, hint in _cover_rows(cover)],
+                [1, 3], align="LL")
     if R is None:
         add("**BORRADOR. Los resultados finales están pendientes: faltan las etapas `tune`, `freeze` y `evaluate`. "
             "Este documento solo describe datos y metodología.**")
         add("")
+    add("\\newpage")
     add("## Resumen ejecutivo")
     if R is not None:
         fz, M, champ = R["frozen"], R["metrics"], R["champ"]
@@ -544,7 +657,7 @@ def build_markdown(cfg: dict, R: dict | None) -> str:
         "de conexiones recientes) y 3 categóricas (`proto`, `service`, `state`). El diccionario oficial describe 49 variables de la "
         "versión completa; las particiones omiten direcciones IP, puertos y marcas de tiempo. Se excluyen de los predictores `label`, "
         f"`attack_cat` e `id`: este último está ordenado por clase y por sí solo alcanza un AUC de {_n(tr['auc_de_id_como_predictor'], 2)} "
-        "en entrenamiento, así que usarlo sería una fuga.")
+        "en entrenamiento, así que usarlo sería una fuga. El diccionario de las 42 variables (grupo, tipo y descripción) está en el anexo G.")
     add("")
     add(f"**Auditoría.** No hay valores faltantes, infinitos ni negativos. El valor `-` de `service` ({_p(tr['service_guion'] / tr['filas'])} "
         "de las filas) es una categoría documentada («servicio poco usado»), no un faltante. `label` y `attack_cat` son consistentes en "
@@ -570,7 +683,8 @@ def build_markdown(cfg: dict, R: dict | None) -> str:
         "sensibles a la escala se aplica log(1+x), válida porque todas las variables son no negativas. Hay "
         f"{len(eda['pares_spearman_abs_ge_0.95'])} pares de variables con |ρ| de Spearman ≥ 0.95 (por ejemplo `tcprtt` con `synack` y "
         "`ackdat`): la información es redundante, lo que afecta a la interpretación de importancias. Las variables más asociadas con "
-        "la etiqueta son " + ", ".join(f"`{k}` (ρ = {v})" for k, v in list(eda["top_asociadas_label"].items())[:4]) + ".")
+        "la etiqueta son " + ", ".join(f"`{k}` (ρ = {v})" for k, v in list(eda["top_asociadas_label"].items())[:4]) + ". La matriz de "
+        "correlación, la asociación de cada variable con la etiqueta y la proporción de ceros están en las figuras E6 a E8 (anexo E).")
     add("")
     add("![Figura 2. Distribución de log(1+x) por clase para las 12 variables numéricas más asociadas con la etiqueta.](figures/eda_distribuciones.png){w=112}")
 
@@ -674,7 +788,15 @@ def build_markdown(cfg: dict, R: dict | None) -> str:
 def run_report(cfg: dict) -> None:
     R = _load_final()
     if R is not None:
-        results_figures(R)
+        if R["preds"] is not None and R["val"] is not None:
+            results_figures(R)
+        else:
+            missing = [f"res_{n}.png" for n in RESULT_FIGURES if not (FIG / f"res_{n}.png").exists()]
+            if missing:
+                raise FileNotFoundError(
+                    f"Faltan results/predictions_test.csv.gz o predictions_val_final.csv.gz y también las figuras {missing}. "
+                    "Restaura esos archivos desde el ZIP de la entrega o repite --stage evaluate.")
+            log.warning("Sin results/predictions_*.csv.gz: se reutilizan las figuras res_*.png guardadas (no se redibujan).")
         if R["sens"] is None:
             log.warning("Falta results/sensibilidad_coincidencias.*: ejecuta --stage sensitivity y repite --stage report.")
     else:
@@ -687,8 +809,8 @@ def run_report(cfg: dict) -> None:
         log.warning("Portada sin completar (%s): escribe esos datos en el bloque `portada` de configs/default.yaml "
                     "y repite `--stage report`.", ", ".join(missing))
     info = markdown_to_pdf(md, md.with_suffix(".pdf"))
-    log.info("Reporte: %s y .pdf (%d páginas: %d de cuerpo con portada y referencias, %d de anexos)",
-             md.relative_to(ROOT), info["paginas"], info["cuerpo"], info["paginas"] - info["cuerpo"])
+    log.info("Reporte: %s y .pdf (%d páginas: portada, %d de cuerpo con referencias y %d de anexos)",
+             md.relative_to(ROOT), info["paginas"], info["cuerpo"], info["paginas"] - info["cuerpo"] - 1)
     if info["cuerpo"] > 10:
         log.warning("El cuerpo del reporte supera las 10 páginas sugeridas por la consigna.")
 
@@ -820,7 +942,7 @@ def _results_sections(cfg: dict, R: dict, audit: dict) -> list[str]:
                 [2.2, 1.2, 1, 1, 1.3, 1.1, 1, 1, 1.3])
     cv_, cr = get(champ, "validacion"), get(champ, "ajuste_resustitucion")
     add("Tabla 6. Resustitución (el modelo evaluado sobre sus propios datos de ajuste), validación, prueba y prueba sin coincidencias "
-        "exactas de predictores con el CSV de entrenamiento, con el umbral de validación. Los cuatro mejores en validación, el campeón y el baseline; todos en `results/metrics_final.csv`.")
+        "exactas de predictores con el CSV de entrenamiento, con el umbral de validación. Los cuatro mejores en validación, el campeón y el baseline. Todas las métricas de entrenamiento y validación de los 15 modelos están en el anexo H.")
     add("")
     add(f"El campeón pasa de F1 macro {_n(cr['f1_macro'])} en resustitución a {_n(cv_['f1_macro'])} en validación y {_n(ct['f1_macro'])} "
         f"en prueba. La caída de validación a prueba no es solo sobreajuste: la mezcla de clases cambia ({_p(tr['proporcion_ataque'])} de "
@@ -1029,8 +1151,13 @@ def _results_sections(cfg: dict, R: dict, audit: dict) -> list[str]:
     add("![Figura E3. F1 macro y AP en resustitución, validación y prueba.](figures/res_train_val_test.png){w=150}")
     add("![Figura E4. Recall del campeón por familia de ataque en prueba; para Normal se muestra la especificidad.](figures/res_familias.png){w=115}")
     add("![Figura E5. Importancia por permutación en validación (15 variables principales; barras de error: desviación entre repeticiones).](figures/res_importancia.png){w=95}")
+    add("![Figura E6. Correlación de Spearman entre las 39 variables numéricas (desarrollo). Los bloques rojos son grupos de variables redundantes.](figures/eda_correlacion.png){w=135}")
+    add("![Figura E7. Correlación de Spearman de cada variable numérica con la etiqueta (desarrollo); no implica causalidad.](figures/eda_objetivo.png){w=160}")
+    add("![Figura E8. Valores faltantes (ninguno) y proporción de ceros por variable numérica (desarrollo).](figures/eda_faltantes_ceros.png){w=160}")
     if R["sens"]:
         L += _sensitivity_annex(R, champ, info, order, star)
+    L += _dictionary_annex()
+    L += _train_metrics_annex(order, get, star)
     return L
 
 

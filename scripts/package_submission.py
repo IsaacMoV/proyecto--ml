@@ -7,17 +7,20 @@
 from __future__ import annotations
 
 import argparse
+import unicodedata
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 INCLUDE = ["proyecto_final.py", "app.py", "requirements.txt", "requirements-full.txt", "requirements-dev.txt",
            "README.md", ".gitignore",
-           ".streamlit/config.toml", "configs", "src", "tests", "scripts", "docs", "reports", "results",
+           ".streamlit/config.toml", "configs", "src", "tests", "scripts", "docs", "reports", "results", "presentacion",
            "data/demo", "artifacts/splits.npz", "artifacts/final/frozen.json", "artifacts/final/champion.joblib"]
 EXCLUDE_PARTS = {"__pycache__", ".pytest_cache", ".venv", ".git", ".DS_Store", ".claude"}
-EXCLUDE_NAMES = {"secrets.toml", ".env", "run.log", "CLAUDE.md"}
-REQUIRED = ["proyecto_final.py", "requirements.txt", "reports/reporte_tecnico.pdf"]
+# El enunciado del curso vive en docs/ como referencia local; no forma parte de la entrega.
+EXCLUDE_NAMES = {"secrets.toml", ".env", "run.log", "CLAUDE.md", "Proyecto Final - Aprendizaje Automático.pdf"}
+# Los tres entregables de la consigna: código (.py + requirements), reporte en PDF y diapositivas.
+REQUIRED = ["proyecto_final.py", "requirements.txt", "reports/reporte_tecnico.pdf", "presentacion/Sentinel_presentacion.pptx"]
 # Lo que el ZIP debe contener para que la revisión rápida, la app y la lectura de resultados funcionen.
 MUST_CONTAIN = [
     "proyecto_final.py", "app.py", "requirements.txt", "requirements-full.txt", "requirements-dev.txt", "README.md",
@@ -28,6 +31,7 @@ MUST_CONTAIN = [
     "results/data_manifest.json", "results/audit.json",                                # resultados
     "results/sensibilidad_coincidencias.csv", "results/sensibilidad_coincidencias.json",   # sensibilidad (lee report)
     "reports/reporte_tecnico.pdf", "reports/reporte_tecnico.md",                       # reporte
+    "presentacion/Sentinel_presentacion.pptx",                                         # presentación oral
     "tests/test_core.py", "tests/test_app.py", "tests/test_review.py", "tests/test_sensitivity.py",   # pruebas
     "docs/STATUS.md", "docs/DECISIONS.md", "docs/EXPERIMENT_PROTOCOL.md", "docs/DATA_SOURCE.md",
     "docs/DEPLOYMENT.md", "docs/DEMO_SCRIPT.md", "docs/DEFENSA_ORAL.md",               # documentación
@@ -48,7 +52,7 @@ def verify(zip_path: Path, with_data: bool) -> list[str]:
 
 def wanted(path: Path) -> bool:
     rel = path.relative_to(ROOT)
-    if EXCLUDE_PARTS & set(rel.parts) or path.name in EXCLUDE_NAMES or path.suffix == ".pyc":
+    if EXCLUDE_PARTS & set(rel.parts) or unicodedata.normalize("NFC", path.name) in EXCLUDE_NAMES or path.suffix == ".pyc":
         return False
     name = path.name
     return not (name.endswith("_console.log") or "smoke" in name or "pilot" in name)

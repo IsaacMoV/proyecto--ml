@@ -114,3 +114,24 @@ def test_filas_posteriores_a_la_congelacion_se_excluyen_por_fecha():
         assert "posteriores al experimento original" in report and "no por su resultado" in report
         for stamp in search.loc[late, "timestamp"]:
             assert stamp in report                               # cada fila posterior queda declarada
+
+
+# ------------------------------------------------------------------ requisitos de la consigna en el reporte
+
+def test_diccionario_cubre_exactamente_los_predictores():
+    from src.reporting import DICTIONARY
+    assert [v for v, *_ in DICTIONARY] == data.PREDICTORS
+    assert all(desc.strip() for *_, desc in DICTIONARY)
+
+
+@pytest.mark.skipif(not HAS_FINAL, reason="requiere la ejecución final")
+def test_reporte_incluye_diccionario_metricas_de_entrenamiento_y_figuras_de_eda():
+    from src import reporting
+    md = reporting.build_markdown(load_config(), reporting._load_final())   # sin data/raw ni predictions_*.csv.gz
+    for var in data.PREDICTORS:
+        assert f"| `{var}` |" in md
+    annex_h = md.split("## Anexo H.")[1]
+    assert annex_h.count("| Dummy (baseline) |") == 2                       # resustitución y validación
+    for fig in ("eda_correlacion.png", "eda_objetivo.png", "eda_faltantes_ceros.png"):
+        assert f"figures/{fig}" in md
+    assert md.index("\\newpage") < md.index("## Resumen ejecutivo")        # portada en página propia
