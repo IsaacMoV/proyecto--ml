@@ -317,11 +317,11 @@ Controlamos tres fugas: por etiqueta, por transformación —medias y desviacion
     const fill = m === "Grad. Boosting" ? PINK : m === "Dummy" ? LIGHT : WHITE;
     pill(s, m, 0.6 + c * 1.45, 1.7 + r * 0.5, 1.35, 0.34, fill, 9);
   });
-  card(s, 0.6, 4.35, 4.25, 0.65, { shadow: true });
+  card(s, 0.6, 4.3, 4.25, 0.72, { shadow: true });
   const sub = (t) => ({ text: t, options: { subscript: true } });
   txt(s, [{ text: "F" }, sub("m"), { text: "(x) = F" }, sub("m−1"), { text: "(x) + η · h" }, sub("m"), { text: "(x)" }],
-    { x: 0.7, y: 4.38, w: 4.05, h: 0.4, fontFace: "Fira Sans", fontSize: 18, align: "center", valign: "middle" });
-  txt(s, "boosting: cada árbol corrige el error de los anteriores", { x: 0.7, y: 4.75, w: 4.05, h: 0.2, fontFace: MONO, fontSize: 7, color: MUTED, align: "center" });
+    { x: 0.7, y: 4.33, w: 4.05, h: 0.36, fontFace: "Fira Sans", fontSize: 17, align: "center", valign: "middle" });
+  txt(s, "boosting: cada árbol corrige el error de los anteriores", { x: 0.7, y: 4.8, w: 4.05, h: 0.18, fontFace: MONO, fontSize: 7, color: MUTED, align: "center" });
 
   card(s, 5.1, 1.6, 4.3, 3.4);
   const steps = [
@@ -382,7 +382,7 @@ const TEST = [ // F1 macro y AP en prueba, umbral de validación (results/metric
     valAxisMinVal: 0, valAxisMaxVal: 1, valAxisMajorUnit: 0.25, catAxisMinVal: 0, catAxisMaxVal: 1, catAxisMajorUnit: 0.25,
     showLegend: true, legendPos: "b", legendFontSize: 7, legendColor: HEX.dk1,
     showValAxisTitle: true, valAxisTitle: "recall (TPR)", showCatAxisTitle: true, catAxisTitle: "falsas alarmas (FPR)",
-    valAxisTitleFontSize: 8, catAxisTitleFontSize: 8, valAxisTitleColor: HEX.dk2, catAxisTitleColor: HEX.dk2,
+    valAxisTitleFontSize: 8, catAxisTitleFontSize: 8, valAxisTitleFontFace: "+mn-lt", catAxisTitleFontFace: "+mn-lt", valAxisTitleColor: HEX.dk2, catAxisTitleColor: HEX.dk2,
     catAxisLabelFontSize: 8,
   }));
   txt(s, "Umbral elegido en validación para cada modelo. AP en validación cruzada: 0.9926–0.9969 en todos salvo Naive Bayes.",
