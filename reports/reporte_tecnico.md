@@ -1,15 +1,19 @@
+<!-- space: 45 -->
 # Sentinel: detección de intrusiones en tráfico de red con UNSW-NB15
-**Proyecto final de Machine Learning · Clasificación supervisada**
+**Proyecto final de Aprendizaje de Máquina · Clasificación supervisada**
 
 Licenciatura en Ciencia de Datos, UNAM
 
+<!-- space: 30 -->
 <!-- widths: 1,3 -->
+<!-- align: LL -->
 | Campo | Dato |
 |---|---|
 | Integrantes | Cruz Mendoza Valentina Ayelen; Monroy Villegas Isaac |
 | Curso y grupo | Aprendizaje de Máquina |
-| Profesora | Dr. Grissel Rodríguez Roldán |
+| Profesora | Dra. Grissel Rodríguez Roldán |
 
+\newpage
 ## Resumen ejecutivo
 Se entrenaron y compararon **14 clasificadores** (más un baseline) para distinguir tráfico normal de ataques en las particiones oficiales de UNSW-NB15 (175,341 registros de entrenamiento y 82,332 de prueba, 42 predictores). Todos se ajustaron con validación cruzada sobre los mismos 5 folds, agrupados para que los registros duplicados no crucen particiones. El modelo y su umbral se eligieron en un conjunto de validación y se congelaron antes de evaluar una sola vez en el conjunto de prueba.
 
@@ -35,14 +39,14 @@ El experimento principal es binario (normal = 0, ataque = 1). Como extensión se
 | Entrenamiento | 175,341 | 45 | 68.1 % | 74,301 | 229 |
 | Prueba | 82,332 | 45 | 55.1 % | 28,386 | 6 |
 
-**Predictores.** Cada registro describe un flujo de red con 42 variables: 39 numéricas (duración, bytes, paquetes, TTL, carga, jitter, ventanas TCP y conteos de conexiones recientes) y 3 categóricas (`proto`, `service`, `state`). El diccionario oficial describe 49 variables de la versión completa; las particiones omiten direcciones IP, puertos y marcas de tiempo. Se excluyen de los predictores `label`, `attack_cat` e `id`: este último está ordenado por clase y por sí solo alcanza un AUC de 0.95 en entrenamiento, así que usarlo sería una fuga.
+**Predictores.** Cada registro describe un flujo de red con 42 variables: 39 numéricas (duración, bytes, paquetes, TTL, carga, jitter, ventanas TCP y conteos de conexiones recientes) y 3 categóricas (`proto`, `service`, `state`). El diccionario oficial describe 49 variables de la versión completa; las particiones omiten direcciones IP, puertos y marcas de tiempo. Se excluyen de los predictores `label`, `attack_cat` e `id`: este último está ordenado por clase y por sí solo alcanza un AUC de 0.95 en entrenamiento, así que usarlo sería una fuga. El diccionario de las 42 variables (grupo, tipo y descripción) está en el anexo G.
 
 **Auditoría.** No hay valores faltantes, infinitos ni negativos. El valor `-` de `service` (53.7 % de las filas) es una categoría documentada («servicio poco usado»), no un faltante. `label` y `attack_cat` son consistentes en todas las filas. `is_ftp_login` toma valores 2 y 4 aunque se describe como binaria; se reporta y no se corrige. `state` tiene 2 categorías que solo aparecen en prueba, por lo que la codificación debe tolerar categorías desconocidas.
 
 ![Figura 1. Balance de clases y familias en la partición de entrenamiento. Los ataques son mayoría; Worms tiene 130 registros.](figures/eda_balance.png){w=100}
 **Duplicados y fugas.** 74,301 filas de entrenamiento tienen predictores idénticos a otra fila (101,040 combinaciones únicas), y en 229 combinaciones conviven etiquetas distintas: esos registros son indistinguibles para cualquier modelo. Si un duplicado cae en entrenamiento y su copia en validación, la validación deja de medir generalización. Por eso todas las particiones internas se hacen por grupos de predictores idénticos. Además, 8,541 filas de prueba tienen **coincidencias de predictores** con el CSV de entrenamiento (42 valores idénticos). No es una fuga, porque ninguna decisión usó la prueba, pero esas filas miden en parte memoria; los CSV no permiten saber si son la misma conexión. La prueba oficial se evalúa intacta y se añade un análisis de sensibilidad (sección 6.5).
 
-**Análisis exploratorio** (solo con datos de entrenamiento). 14 de las 39 variables numéricas tienen asimetría mayor que 10 y, en la variable mediana, el 10.1 % de los valores cae fuera de 1.5 veces el rango intercuartílico. No se eliminaron: en tráfico de red un valor extremo puede ser precisamente el ataque. Para los modelos sensibles a la escala se aplica log(1+x), válida porque todas las variables son no negativas. Hay 14 pares de variables con |ρ| de Spearman ≥ 0.95 (por ejemplo `tcprtt` con `synack` y `ackdat`): la información es redundante, lo que afecta a la interpretación de importancias. Las variables más asociadas con la etiqueta son `sttl` (ρ = 0.732), `ct_state_ttl` (ρ = 0.643), `dload` (ρ = -0.625), `dmean` (ρ = -0.546).
+**Análisis exploratorio** (solo con datos de entrenamiento). 14 de las 39 variables numéricas tienen asimetría mayor que 10 y, en la variable mediana, el 10.1 % de los valores cae fuera de 1.5 veces el rango intercuartílico. No se eliminaron: en tráfico de red un valor extremo puede ser precisamente el ataque. Para los modelos sensibles a la escala se aplica log(1+x), válida porque todas las variables son no negativas. Hay 14 pares de variables con |ρ| de Spearman ≥ 0.95 (por ejemplo `tcprtt` con `synack` y `ackdat`): la información es redundante, lo que afecta a la interpretación de importancias. Las variables más asociadas con la etiqueta son `sttl` (ρ = 0.732), `ct_state_ttl` (ρ = 0.643), `dload` (ρ = -0.625), `dmean` (ρ = -0.546). La matriz de correlación, la asociación de cada variable con la etiqueta y la proporción de ceros están en las figuras E6 a E8 (anexo E).
 
 ![Figura 2. Distribución de log(1+x) por clase para las 12 variables numéricas más asociadas con la etiqueta.](figures/eda_distribuciones.png){w=112}
 ## 3. Preprocesamiento y control de fugas
@@ -174,7 +178,7 @@ El umbral elegido (0.498) es menor que el estándar: se alerta con menos evidenc
 | Random Forest | 0.9830 | 0.9471 | 0.8677 | 0.8624 | 0.9996 | 0.9967 | 0.9883 | 0.9846 |
 | Dummy (baseline) | 0.4050 | 0.4050 | 0.3551 | 0.3415 | 0.6806 | 0.6806 | 0.5506 | 0.5185 |
 
-Tabla 6. Resustitución (el modelo evaluado sobre sus propios datos de ajuste), validación, prueba y prueba sin coincidencias exactas de predictores con el CSV de entrenamiento, con el umbral de validación. Los cuatro mejores en validación, el campeón y el baseline; todos en `results/metrics_final.csv`.
+Tabla 6. Resustitución (el modelo evaluado sobre sus propios datos de ajuste), validación, prueba y prueba sin coincidencias exactas de predictores con el CSV de entrenamiento, con el umbral de validación. Los cuatro mejores en validación, el campeón y el baseline. Todas las métricas de entrenamiento y validación de los 15 modelos están en el anexo H.
 
 El campeón pasa de F1 macro 0.9488 en resustitución a 0.9432 en validación y 0.8663 en prueba. La caída de validación a prueba no es solo sobreajuste: la mezcla de clases cambia (68.1 % de ataques en entrenamiento frente a 55.1 % en prueba) y la FPR sube de 10.4 % a 26.8 %, lo que indica que el tráfico normal de prueba se parece menos al de entrenamiento. El umbral, óptimo para la mezcla de validación, deja de serlo en prueba.
 
@@ -341,6 +345,9 @@ Orden de ejecución de `python proyecto_final.py --stage <etapa>`: audit, eda, b
 ![Figura E3. F1 macro y AP en resustitución, validación y prueba.](figures/res_train_val_test.png){w=150}
 ![Figura E4. Recall del campeón por familia de ataque en prueba; para Normal se muestra la especificidad.](figures/res_familias.png){w=115}
 ![Figura E5. Importancia por permutación en validación (15 variables principales; barras de error: desviación entre repeticiones).](figures/res_importancia.png){w=95}
+![Figura E6. Correlación de Spearman entre las 39 variables numéricas (desarrollo). Los bloques rojos son grupos de variables redundantes.](figures/eda_correlacion.png){w=135}
+![Figura E7. Correlación de Spearman de cada variable numérica con la etiqueta (desarrollo); no implica causalidad.](figures/eda_objetivo.png){w=160}
+![Figura E8. Valores faltantes (ninguno) y proporción de ceros por variable numérica (desarrollo).](figures/eda_faltantes_ceros.png){w=160}
 ## Anexo F. Coincidencias de predictores y límites del control de fugas
 **Criterios.** *Exacta:* los 42 predictores idénticos, valor a valor, a los de alguna fila del CSV oficial de entrenamiento (desarrollo + validación); no intervienen `id`, `label` ni `attack_cat`. Hay 8,541 filas y 1,302 combinaciones distintas. Los CSV no incluyen IP, puertos ni marcas de tiempo: no permiten saber si una coincidencia es la misma conexión repetida o dos conexiones distintas con los mismos valores. *Aproximada (exploratoria):* las 39 variables numéricas se redondean a una cifra significativa (redondeo a la mitad par; el 0 se conserva) y `proto`, `service`, `state` se comparan exactamente. Puede agrupar flujos distintos: `sttl` 252 y 254 se vuelven 300, y conteos `ct_*` de 15 a 25 se vuelven 20. Toda coincidencia exacta es también aproximada; 8,596 filas lo son sin ser exactas. El criterio se fijó en la auditoría de fugas antes de calcularlo; allí se unió con un nivel de dos cifras, que aquí se omite (cambia 5 de 82,332 filas).
 
@@ -379,4 +386,109 @@ Tabla F2. Todos los modelos, umbral congelado de validación de cada uno.
 **Variables `ct_*`.** El diccionario oficial define `ct_srv_src`, `ct_srv_dst`, `ct_dst_ltm`, `ct_src_ltm`, `ct_src_dport_ltm`, `ct_dst_sport_ltm` y `ct_dst_src_ltm` como el número de conexiones con la misma dirección de origen o destino, servicio o puerto «in 100 connections according to the last time (26)»; la variable 26 es `ltime`, la marca de fin del flujo. No está documentado si esas 100 conexiones son solo anteriores a la actual, ni si los conteos se calcularon sobre la captura completa antes de separar entrenamiento y prueba. Las particiones no traen IP ni tiempos, así que no se pueden recalcular: quedan sin verificar su disponibilidad en el momento de predecir y la independencia entre particiones a través de ellas.
 
 **Parada temprana del MLP.** `MLPClassifier(early_stopping=True)` aparta un 10 % de su entrenamiento, estratificado por la etiqueta y sin agrupar duplicados, para decidir cuándo parar. Simulando esa partición sobre desarrollo con cinco semillas, el 47.4 % de esa validación interna tiene una coincidencia exacta de predictores en el entrenamiento interno. Solo afecta al criterio de parada del MLP, que no es el campeón; no alcanza a los folds externos, a la validación de decisión ni a la prueba.
+
+## Anexo G. Diccionario de variables
+<!-- widths: 1.6,0.9,0.9,4.6 -->
+<!-- align: LLLL -->
+| Variable | Grupo | Tipo | Descripción |
+|---|---|---|---|
+| `dur` | Básica | Numérica | Duración total del flujo (s) |
+| `proto` | Básica | Categórica | Protocolo de transporte (tcp, udp, …; 133 valores) |
+| `service` | Básica | Categórica | Servicio de aplicación (http, ftp, dns, …); «-» si no es un servicio común |
+| `state` | Básica | Categórica | Estado de la conexión según el protocolo (FIN, CON, INT, REQ, …) |
+| `spkts` | Básica | Conteo | Paquetes de origen a destino |
+| `dpkts` | Básica | Conteo | Paquetes de destino a origen |
+| `sbytes` | Básica | Conteo | Bytes de origen a destino |
+| `dbytes` | Básica | Conteo | Bytes de destino a origen |
+| `rate` | Básica | Numérica | Tasa del flujo; no descrita en el diccionario oficial |
+| `sttl` | Básica | Numérica | Time to live (TTL) de origen a destino |
+| `dttl` | Básica | Numérica | Time to live (TTL) de destino a origen |
+| `sload` | Básica | Numérica | Carga del origen (bits por segundo) |
+| `dload` | Básica | Numérica | Carga del destino (bits por segundo) |
+| `sloss` | Básica | Conteo | Paquetes del origen retransmitidos o descartados |
+| `dloss` | Básica | Conteo | Paquetes del destino retransmitidos o descartados |
+| `sinpkt` | Tiempo | Numérica | Tiempo entre llegadas de paquetes del origen (ms) |
+| `dinpkt` | Tiempo | Numérica | Tiempo entre llegadas de paquetes del destino (ms) |
+| `sjit` | Tiempo | Numérica | Jitter del origen (ms) |
+| `djit` | Tiempo | Numérica | Jitter del destino (ms) |
+| `swin` | Contenido | Numérica | Ventana TCP anunciada por el origen |
+| `stcpb` | Contenido | Numérica | Número de secuencia TCP base del origen |
+| `dtcpb` | Contenido | Numérica | Número de secuencia TCP base del destino |
+| `dwin` | Contenido | Numérica | Ventana TCP anunciada por el destino |
+| `tcprtt` | Tiempo | Numérica | Tiempo de ida y vuelta del establecimiento TCP (synack + ackdat) |
+| `synack` | Tiempo | Numérica | Tiempo entre los paquetes SYN y SYN-ACK |
+| `ackdat` | Tiempo | Numérica | Tiempo entre los paquetes SYN-ACK y ACK |
+| `smean` | Contenido | Numérica | Tamaño medio de los paquetes enviados por el origen |
+| `dmean` | Contenido | Numérica | Tamaño medio de los paquetes enviados por el destino |
+| `trans_depth` | Contenido | Conteo | Profundidad de la transacción HTTP en la conexión (pipelining) |
+| `response_body_len` | Contenido | Conteo | Tamaño sin comprimir del contenido que devuelve el servidor HTTP |
+| `ct_srv_src` | Conexión | Conteo | Conexiones con el mismo servicio y origen entre las últimas 100 |
+| `ct_state_ttl` | Conexión | Conteo | Indicador por estado según rangos de TTL de origen y destino |
+| `ct_dst_ltm` | Conexión | Conteo | Conexiones al mismo destino entre las últimas 100 |
+| `ct_src_dport_ltm` | Conexión | Conteo | Conexiones con el mismo origen y puerto de destino entre las últimas 100 |
+| `ct_dst_sport_ltm` | Conexión | Conteo | Conexiones con el mismo destino y puerto de origen entre las últimas 100 |
+| `ct_dst_src_ltm` | Conexión | Conteo | Conexiones con el mismo origen y destino entre las últimas 100 |
+| `is_ftp_login` | Conexión | Binaria* | 1 si la sesión FTP se abrió con usuario y contraseña (*toma también 2 y 4) |
+| `ct_ftp_cmd` | Conexión | Conteo | Flujos con un comando en la sesión FTP |
+| `ct_flw_http_mthd` | Conexión | Conteo | Flujos con métodos HTTP como GET o POST |
+| `ct_src_ltm` | Conexión | Conteo | Conexiones desde el mismo origen entre las últimas 100 |
+| `ct_srv_dst` | Conexión | Conteo | Conexiones con el mismo servicio y destino entre las últimas 100 |
+| `is_sm_ips_ports` | Conexión | Binaria | 1 si origen y destino tienen la misma IP y el mismo puerto |
+
+Tabla G1. Los 42 predictores, en el orden del archivo: 15 básicas, 12 de conexión, 8 de contenido y 7 de tiempo. Descripciones traducidas del diccionario oficial (`NUSW-NB15_features.csv`); los grupos siguen ese diccionario. «Conteo» = entero no negativo; las 39 numéricas se transforman con log(1+x) y se estandarizan para los modelos sensibles a la escala (sección 3).
+
+<!-- widths: 1.4,1.1,5.5 -->
+<!-- align: LLL -->
+| Columna | Tipo | Uso |
+|---|---|---|
+| `id` | Identificador | Número de fila. Excluido: el archivo está ordenado por clase y por sí solo da AUC 0.95 |
+| `attack_cat` | Categórica | Familia de ataque (9 familias y Normal). Objetivo de la extensión multiclase |
+| `label` | Binaria | Objetivo: 0 = normal, 1 = ataque |
+
+Tabla G2. Columnas del archivo que no son predictores.
+
+## Anexo H. Métricas en entrenamiento y validación
+<!-- widths: 2.3,1,1,1,1,1,1,1,1,1 -->
+| Modelo | Acc. | Prec. | Recall | F1 ataque | F1 macro | F1 pond. | AUC | AP | FPR |
+|---|---|---|---|---|---|---|---|---|---|
+| LightGBM † | 0.9808 | 0.9811 | 0.9909 | 0.9860 | 0.9778 | 0.9807 | 0.9985 | 0.9993 | 0.0407 |
+| XGBoost † | 0.9774 | 0.9789 | 0.9880 | 0.9835 | 0.9738 | 0.9773 | 0.9979 | 0.9990 | 0.0453 |
+| HistGradientBoosting | 0.9868 | 0.9862 | 0.9944 | 0.9903 | 0.9847 | 0.9867 | 0.9993 | 0.9997 | 0.0296 |
+| Random Forest | 0.9853 | 0.9848 | 0.9937 | 0.9892 | 0.9830 | 0.9852 | 0.9992 | 0.9996 | 0.0328 |
+| Extra Trees | 0.9970 | 0.9966 | 0.9990 | 0.9978 | 0.9966 | 0.9970 | 1.0000 | 1.0000 | 0.0072 |
+| **Gradient Boosting** | 0.9561 | 0.9566 | 0.9799 | 0.9681 | 0.9488 | 0.9557 | 0.9929 | 0.9966 | 0.0947 |
+| MLP | 0.9496 | 0.9525 | 0.9746 | 0.9634 | 0.9413 | 0.9493 | 0.9914 | 0.9959 | 0.1035 |
+| k-NN | 0.9982 | 0.9979 | 0.9995 | 0.9987 | 0.9979 | 0.9982 | 1.0000 | 1.0000 | 0.0045 |
+| AdaBoost | 0.9424 | 0.9364 | 0.9820 | 0.9587 | 0.9317 | 0.9415 | 0.9889 | 0.9947 | 0.1421 |
+| Regresión logística | 0.9381 | 0.9240 | 0.9906 | 0.9561 | 0.9256 | 0.9366 | 0.9873 | 0.9937 | 0.1737 |
+| SVM lineal | 0.9403 | 0.9376 | 0.9773 | 0.9571 | 0.9296 | 0.9395 | 0.9870 | 0.9933 | 0.1385 |
+| Árbol de decisión | 0.9543 | 0.9530 | 0.9812 | 0.9669 | 0.9465 | 0.9539 | 0.9933 | 0.9968 | 0.1032 |
+| SGD (log-loss) | 0.9374 | 0.9344 | 0.9767 | 0.9551 | 0.9261 | 0.9366 | 0.9854 | 0.9926 | 0.1462 |
+| Naive Bayes gaussiano | 0.8834 | 0.8801 | 0.9595 | 0.9181 | 0.8581 | 0.8797 | 0.9317 | 0.9661 | 0.2787 |
+| Dummy (baseline) | 0.6806 | 0.6806 | 1.0000 | 0.8100 | 0.4050 | 0.5513 | 0.5000 | 0.6806 | 1.0000 |
+
+Tabla H1. Entrenamiento (resustitución): cada modelo congelado evaluado sobre las 140,273 filas de desarrollo con las que se ajustó. Umbral elegido en validación para cada modelo; mismas columnas que la tabla 4 (prueba).
+
+<!-- widths: 2.3,1,1,1,1,1,1,1,1,1 -->
+| Modelo | Acc. | Prec. | Recall | F1 ataque | F1 macro | F1 pond. | AUC | AP | FPR |
+|---|---|---|---|---|---|---|---|---|---|
+| LightGBM † | 0.9574 | 0.9615 | 0.9765 | 0.9690 | 0.9506 | 0.9572 | 0.9935 | 0.9969 | 0.0833 |
+| XGBoost † | 0.9563 | 0.9603 | 0.9762 | 0.9682 | 0.9493 | 0.9561 | 0.9933 | 0.9968 | 0.0860 |
+| HistGradientBoosting | 0.9561 | 0.9570 | 0.9796 | 0.9681 | 0.9488 | 0.9558 | 0.9931 | 0.9967 | 0.0938 |
+| Random Forest | 0.9546 | 0.9569 | 0.9772 | 0.9670 | 0.9471 | 0.9543 | 0.9931 | 0.9967 | 0.0938 |
+| Extra Trees | 0.9561 | 0.9606 | 0.9756 | 0.9680 | 0.9491 | 0.9559 | 0.9929 | 0.9965 | 0.0854 |
+| **Gradient Boosting** | 0.9514 | 0.9525 | 0.9773 | 0.9647 | 0.9432 | 0.9510 | 0.9913 | 0.9958 | 0.1039 |
+| MLP | 0.9480 | 0.9506 | 0.9743 | 0.9623 | 0.9394 | 0.9477 | 0.9905 | 0.9955 | 0.1079 |
+| k-NN | 0.9508 | 0.9486 | 0.9809 | 0.9645 | 0.9423 | 0.9503 | 0.9911 | 0.9953 | 0.1132 |
+| AdaBoost | 0.9435 | 0.9372 | 0.9827 | 0.9594 | 0.9330 | 0.9426 | 0.9883 | 0.9943 | 0.1403 |
+| Regresión logística | 0.9389 | 0.9253 | 0.9902 | 0.9567 | 0.9267 | 0.9375 | 0.9868 | 0.9936 | 0.1703 |
+| SVM lineal | 0.9392 | 0.9391 | 0.9738 | 0.9561 | 0.9285 | 0.9385 | 0.9864 | 0.9934 | 0.1346 |
+| Árbol de decisión | 0.9472 | 0.9479 | 0.9760 | 0.9618 | 0.9382 | 0.9467 | 0.9879 | 0.9928 | 0.1143 |
+| SGD (log-loss) | 0.9391 | 0.9359 | 0.9774 | 0.9562 | 0.9281 | 0.9382 | 0.9856 | 0.9928 | 0.1426 |
+| Naive Bayes gaussiano | 0.8836 | 0.8825 | 0.9563 | 0.9179 | 0.8590 | 0.8803 | 0.9289 | 0.9651 | 0.2712 |
+| Dummy (baseline) | 0.6806 | 0.6806 | 1.0000 | 0.8100 | 0.4050 | 0.5513 | 0.5000 | 0.6806 | 1.0000 |
+
+Tabla H2. Validación de decisión (35,068 filas), donde se eligieron campeón y umbrales. Umbral elegido en validación para cada modelo; mismas columnas que la tabla 4 (prueba).
+
+HistGradientBoosting, Random Forest, Extra Trees y k-NN casi memorizan el desarrollo (F1 macro ≥ 0.98 en resustitución). Por eso los modelos se comparan con validación cruzada, validación y prueba, nunca con estas cifras; la diferencia entre resustitución y prueba de cada modelo está en la tabla 6 y la figura E3.
 

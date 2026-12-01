@@ -1,6 +1,6 @@
 # Sentinel — detección de intrusiones con UNSW-NB15
 
-Proyecto final de Machine Learning. Clasificación supervisada de flujos de red (normal frente a
+Proyecto final de Aprendizaje de Máquina. Clasificación supervisada de flujos de red (normal frente a
 ataque) con una comparación amplia de algoritmos bajo un protocolo común, y una aplicación web de
 demostración que ejecuta inferencia real con el modelo congelado.
 
@@ -81,8 +81,10 @@ entregada.
 
 ## 4. Resultados y reporte
 
-- Reporte técnico: [reports/reporte_tecnico.pdf](reports/reporte_tecnico.pdf) (10 páginas de cuerpo
-  y 5 de anexos).
+- Reporte técnico: [reports/reporte_tecnico.pdf](reports/reporte_tecnico.pdf) (portada, 10 páginas de
+  cuerpo y 10 de anexos, con el diccionario de variables y las métricas de entrenamiento de los 15 modelos).
+- Presentación oral (10 min): [presentacion/Sentinel_presentacion.pptx](presentacion/Sentinel_presentacion.pptx),
+  con reparto por integrante y guion en las notas del presentador. Fuente en `presentacion/fuente/`.
 - Estado, cifras y tiempos: [docs/STATUS.md](docs/STATUS.md).
 - Campeón: Gradient Boosting, umbral 0.498 elegido en validación. En la prueba oficial: accuracy
   0.8725, F1 macro 0.8663, recall de ataque 0.9873, FPR 0.2682, ROC-AUC 0.9829, AP 0.9872.
@@ -157,6 +159,7 @@ artifacts/               Particiones, pipelines y protocolo congelado
 results/                 Tablas y métricas en CSV/JSON de la ejecución final
 revision/                Salidas de demo y quick (se regeneran; no se versionan)
 reports/                 Reporte técnico (.md, .pdf), figuras e histórico
+presentacion/            Diapositivas de la exposición oral (.pptx) y su generador
 docs/                    Fuente de datos, decisiones, protocolo, despliegue, guion y defensa
 data/demo/               Registros de test reservados para la app y la etapa demo
 ```
@@ -167,6 +170,10 @@ data/demo/               Registros de test reservados para la app y la etapa dem
   de `configs/default.yaml` y ejecuten `python proyecto_final.py --stage report`. Mientras quede en
   `null`, la portada simplemente no muestra esa fila.
 - Subida a GitHub y despliegue: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+- ZIP de entrega: los CSV de `data/raw/` no se versionan en Git. Antes de `python scripts/package_submission.py`
+  hay que colocarlos ahí (origen y SHA-256 en [docs/DATA_SOURCE.md](docs/DATA_SOURCE.md)); sin ellos el script
+  avisa y la verificación falla. Conviene copiar también `results/predictions_*.csv.gz` desde el equipo donde se
+  evaluó: sin ellos `--stage report` funciona, pero reutiliza las figuras `res_*.png` en vez de redibujarlas.
 
 ## Documentación
 

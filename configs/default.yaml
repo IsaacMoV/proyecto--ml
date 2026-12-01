@@ -73,5 +73,5 @@ app:
 portada:                       # datos de portada; tras cambiarlos: python proyecto_final.py --stage report
   integrantes: Cruz Mendoza Valentina Ayelen; Monroy Villegas Isaac   # máximo cuatro, separados por ";"
   curso_y_grupo: Aprendizaje de Máquina
-  profesora: Dr. Grissel Rodríguez Roldán
+  profesora: Dra. Grissel Rodríguez Roldán
   fecha_de_entrega: null       # opcional: si queda en null, la portada no muestra la fila de fecha

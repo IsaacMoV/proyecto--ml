@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Sentinel: detección de intrusiones con UNSW-NB15 (proyecto final de Machine Learning).
+"""Sentinel: detección de intrusiones con UNSW-NB15 (proyecto final de Aprendizaje de Máquina).
 
 Punto de entrada único. Cada etapa lee y escribe en disco, así que pueden ejecutarse por separado.
 
